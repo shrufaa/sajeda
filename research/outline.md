@@ -1,47 +1,43 @@
-# Research and presentation outline
+# Sajeda presentation plan
 
-## Working title
-Pharmacovigilance in Practice: Real-World Examples and the Role of CADD in a Safer Future
+**Title:** Pharmacovigilance in Practice: Real-World Examples and the Role of CADD in a Safer Future  
+**Audience:** General academic audience  
+**Duration:** 15–20 minutes  
+**Slide language:** English  
+**Speaker notes:** Arabic  
+**Target:** 15 content/reference slides; approximately 18 minutes.
 
-## Central question
-How can real-world pharmacovigilance practice and computer-aided drug design (CADD) complement one another to improve medicine safety across the drug life cycle?
+## Central message
+Pharmacovigilance detects, assesses, understands, and helps prevent medicine-related harm during real-world use. Computer-aided drug design (CADD) can support earlier discovery and optimization by generating predictions about molecular activity and selected safety-related properties. The two fields are complementary; computational predictions require experimental and clinical validation.
 
-## Learning objectives
-1. Explain the purpose and core activities of pharmacovigilance.
-2. Distinguish adverse events, adverse drug reactions, safety signals, and risk-management actions.
-3. Describe how real-world safety information is collected, assessed, and acted upon.
-4. Explain major CADD concepts and where computational predictions may inform safer drug design.
-5. Critically discuss integration, limitations, and validation needs.
+## Slide-by-slide timing
+| Slide | Topic | Approx. time |
+|---|---|---:|
+| 1 | Title and framing question | 0:45 |
+| 2 | Drug safety across the life cycle | 1:00 |
+| 3 | Learning objectives | 0:45 |
+| 4 | Definition of pharmacovigilance | 1:00 |
+| 5 | AE, ADR, signal, risk minimization | 1:15 |
+| 6 | Practical pharmacovigilance cycle | 1:15 |
+| 7 | Data sources and surveillance | 1:15 |
+| 8 | Thalidomide case | 1:30 |
+| 9 | Rofecoxib/Vioxx case | 1:30 |
+| 10 | FDA Sentinel | 1:15 |
+| 11 | What CADD is | 1:15 |
+| 12 | CADD and safety / ADMET | 1:30 |
+| 13 | Connecting both fields | 1:15 |
+| 14 | Limitations and take-home | 1:15 |
+| 15 | References and questions | 0:30 |
+| | **Total** | **~18:00** |
 
-## Proposed slide sequence
-1. Title and learning objectives
-2. Why medicine safety remains a life-cycle challenge
-3. Definitions and scope of pharmacovigilance
-4. Safety cycle: collection → assessment → signal → action → communication
-5. Data sources: spontaneous reports, trials, registries, EHRs, and other real-world data
-6. Case study 1 — documented regulatory safety action
-7. Case study 2 — contrasting real-world safety example
-8. Signal detection: strengths and limitations of data sources
-9. CADD: concepts and major approaches
-10. Safer design: target/off-target, ADMET, and toxicity prediction
-11. Proposed bridge: safety observation → mechanistic hypothesis → computational assessment → experimental validation
-12. Conceptual workflow
-13. Limitations: data quality, bias, uncertainty, explainability, generalizability
-14. Ethical and regulatory considerations
-15. Practical recommendations
-16. Conclusions
-17. References
+## Scientific guardrails
+- An adverse event does not automatically establish causality.
+- A safety signal is a hypothesis requiring assessment, not a confirmed adverse reaction.
+- The Vioxx withdrawal was based on results from the long-term APPROVe randomized trial; do not claim spontaneous reports alone caused the withdrawal.
+- Thalidomide is a historical turning point in drug regulation and pharmacovigilance; describe survivors respectfully and avoid sensational imagery.
+- CADD includes structure-based and ligand-based methods. ADMET/toxicity prediction is related computational support, not a guarantee of safety.
+- The proposed pharmacovigilance–CADD feedback loop is a conceptual opportunity, not a claim that a universal integrated pipeline is already established.
+- No fabricated figures, patient stories, citations, or causal conclusions.
 
-## Evidence requirements
-- Prioritize WHO, ICH, EMA, FDA, peer-reviewed reviews, and primary studies.
-- For each case, document medicine, safety concern, evidence type, regulatory/clinical action, and lesson.
-- Distinguish computational prediction from experimentally or clinically validated outcomes.
-- Never imply that CADD replaces post-marketing pharmacovigilance.
-
-## Details to confirm
-- Presentation duration and slide limit
-- Academic level and audience
-- Required citation style
-- English-only or bilingual slides
-- Supervisor's rubric / required headings
-- Papers or case studies supplied by the user
+## Remaining personalization
+Add presenter name, institution, presentation date, any supervisor rubric, and required citation style if supplied.
