@@ -17,7 +17,7 @@ Selected authoritative guidance and peer-reviewed literature for the academic pr
 8. European Medicines Agency. **Statement following withdrawal of Vioxx (rofecoxib).** 6 October 2004. https://www.ema.europa.eu/en/news/european-medicines-agency-statement-following-withdrawal-vioxx-rofecoxib
 9. Merck. **Announces voluntary worldwide withdrawal of VIOXX.** 30 September 2004; announcement filed with the U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/64978/000129993304000969/exhibit1.htm
 
-## AI and pharmacovigilance
+14. de Vries ST, et al. Safety of medicines and vaccines – building next generation capability. *Trends in Pharmacological Sciences.* 2021. Open access: https://www.sciencedirect.com/science/article/pii/S0165614721001784\n\n## AI and pharmacovigilance
 
 10. Li Y, Tao W, Li Z, Sun Z, Li F, Fenton S, Xu H, Tao C. Artificial intelligence-powered pharmacovigilance: A review of machine and deep learning in clinical text-based adverse drug event detection for benchmark datasets. *Journal of Biomedical Informatics.* 2024;104621. DOI: [10.1016/j.jbi.2024.104621](https://doi.org/10.1016/j.jbi.2024.104621). Publisher: https://www.sciencedirect.com/science/article/pii/S153204642400039X
 11. Syrowatka A, Song W, Amato MG, et al. Key use cases for artificial intelligence to reduce the frequency of adverse drug events: a scoping review. *The Lancet Digital Health.* 2022;4(2):e137–e148. DOI: [10.1016/S2589-7500(21)00229-6](https://doi.org/10.1016/S2589-7500(21)00229-6). Open access: https://www.sciencedirect.com/science/article/pii/S2589750021002296
