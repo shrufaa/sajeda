@@ -54,10 +54,10 @@ svg text{font-family:inherit}.node{fill:#fff;stroke:#9db9ac;stroke-width:2}.node
 .slide>*{position:relative;z-index:2}
 .slide::before{content:"";position:absolute;inset:-4%;z-index:0;opacity:0;pointer-events:none;background-size:cover;background-position:center;filter:saturate(.72);transform:scale(1.04);transition:opacity .7s ease}
 .slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.23;background-image:radial-gradient(circle at 12% 22%,#087f7840 0 2px,transparent 3px),radial-gradient(circle at 82% 70%,#ed795f55 0 2px,transparent 3px),radial-gradient(circle at 70% 18%,#087f7838 0 1.5px,transparent 3px);background-size:180px 170px,230px 210px,150px 190px;animation:particleDrift 22s linear var(--active-motion,paused)}
-.slide:nth-child(1)::before{opacity:.18;background-image:linear-gradient(90deg,#f5f7f4 8%,#f5f7f4df 48%,#f5f7f480 100%),url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1600&q=65');animation:photoDrift 24s ease-in-out var(--active-motion,paused) alternate}
-.slide:nth-child(8)::before{opacity:.13;background-image:linear-gradient(90deg,#f5f7f4 0%,#f5f7f4e8 60%,#f5f7f4a0 100%),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1500&q=60');animation:photoDrift 28s ease-in-out var(--active-motion,paused) alternate}
-.slide:nth-child(9)::before{opacity:.12;background-image:linear-gradient(90deg,#f5f7f4 0%,#f5f7f4e8 60%,#f5f7f4a0 100%),url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1500&q=60');animation:photoDrift 26s ease-in-out var(--active-motion,paused) alternate}
-.slide:nth-child(11)::before{opacity:.12;background-image:linear-gradient(90deg,#f5f7f4 0%,#f5f7f4e8 60%,#f5f7f4a0 100%),url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1500&q=60');animation:photoDrift 30s ease-in-out var(--active-motion,paused) alternate}
+.slide:nth-of-type(1)::before{opacity:.18;background-image:linear-gradient(90deg,#f5f7f4 8%,#f5f7f4df 48%,#f5f7f480 100%),url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1600&q=65');animation:photoDrift 24s ease-in-out var(--active-motion,paused) alternate}
+.slide:nth-of-type(8)::before{opacity:.13;background-image:linear-gradient(90deg,#f5f7f4 0%,#f5f7f4e8 60%,#f5f7f4a0 100%),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1500&q=60');animation:photoDrift 28s ease-in-out var(--active-motion,paused) alternate}
+.slide:nth-of-type(9)::before{opacity:.12;background-image:linear-gradient(90deg,#f5f7f4 0%,#f5f7f4e8 60%,#f5f7f4a0 100%),url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1500&q=60');animation:photoDrift 26s ease-in-out var(--active-motion,paused) alternate}
+.slide:nth-of-type(11)::before{opacity:.12;background-image:linear-gradient(90deg,#f5f7f4 0%,#f5f7f4e8 60%,#f5f7f4a0 100%),url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1500&q=60');animation:photoDrift 30s ease-in-out var(--active-motion,paused) alternate}
 .art{position:relative;overflow:hidden}
 .art::after{content:"";position:absolute;inset:-35%;pointer-events:none;background:conic-gradient(from 0deg,transparent,#c9ed7240,transparent 30%);animation:orbitGlow 18s linear infinite}
 .art svg{position:relative;z-index:1}
@@ -77,7 +77,7 @@ svg text{font-family:inherit}.node{fill:#fff;stroke:#9db9ac;stroke-width:2}.node
 @keyframes orbitGlow{to{transform:rotate(360deg)}}
 @keyframes wireFlow{to{stroke-dashoffset:-160}}
 @keyframes softPulse{0%,100%{box-shadow:0 0 0 0 #087f7800}50%{box-shadow:0 0 0 7px #087f780d}}
-@media(max-width:760px){.slide:nth-child(1)::before,.slide:nth-child(8)::before,.slide:nth-child(9)::before,.slide:nth-child(11)::before{opacity:.09}.motion-tag{top:8px;right:8px;font-size:8px}}
+@media(max-width:760px){.slide:nth-of-type(1)::before,.slide:nth-of-type(8)::before,.slide:nth-of-type(9)::before,.slide:nth-of-type(11)::before{opacity:.09}.motion-tag{top:8px;right:8px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.slide::before,.slide::after,.art::after,.wire,.kicker{animation:none!important}.card{transition:none}}
 
 </style>
