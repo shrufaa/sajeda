@@ -242,6 +242,9 @@ body.motion-paused .slide.active{--active-motion:paused}
 }
 @media(prefers-reduced-motion:reduce){.human-scene,.human-video{animation:none!important}.human-video{visibility:visible}}
 
+/* Playback fallback: keep the Pexels poster visible if autoplay/network is unavailable. */
+.human-video{background:#183c3b;}
+.human-video.video-fallback{visibility:visible;}
 </style>
 </head>
 <body class="motion-forced">
@@ -319,7 +322,9 @@ const ar=[
 'اختمي بأن اليقظة الدوائية تتعلم من الاستخدام الواقعي، بينما يساعد CADD على تحسين أسئلة الاكتشاف مبكراً. كلاهما مهم لكن لا يغني عن الأدلة التجريبية والسريرية والحكم العلمي.',
 'اشكري الحضور وافتحي باب الأسئلة. أشيري إلى روابط الجهات التنظيمية والمراجعات العلمية. قبل التسليم الأكاديمي النهائي، راجعي تنسيق المراجع وفق نمط الجامعة.'
 ];
-function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.style.setProperty('--active-motion',k===i&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?'running':'paused');const v=s.querySelector('.human-video');if(v){if(k===i&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.body.classList.contains('motion-paused')){if(!v.querySelector('source')){const src=document.createElement('source');src.src=v.dataset.src;src.type='video/mp4';v.appendChild(src);v.load();}const p=v.play();if(p&&p.catch)p.catch(()=>{});}else{v.pause();}}});counter.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.width=((i+1)/slides.length*100)+'%';notes.innerHTML='<strong>ملاحظات الإلقاء بالعربية</strong><br>'+ar[i];}
+function motionAllowed(){return document.body.classList.contains('motion-forced')||!window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+ function playHumanVideo(v){if(!v)return;if(!v.querySelector('source')){const src=document.createElement('source');src.src=v.dataset.src;src.type='video/mp4';v.appendChild(src);v.load();}const p=v.play();if(p&&p.catch)p.catch(()=>{v.classList.add('video-fallback');});}
+ function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);const allowed=motionAllowed()&&!document.body.classList.contains('motion-paused');s.style.setProperty('--active-motion',k===i&&allowed?'running':'paused');const v=s.querySelector('.human-video');if(v){if(k===i&&allowed){playHumanVideo(v);}else{v.pause();}}});counter.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.width=((i+1)/slides.length*100)+'%';notes.innerHTML='<strong>ملاحظات الإلقاء بالعربية</strong><br>'+ar[i];}
 function toggleNotes(){notes.classList.toggle('show')}
 function full(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);document.getElementById('notesBtn').onclick=toggleNotes;document.getElementById('fullBtn').onclick=full;
@@ -341,7 +346,7 @@ const originalShow=show;
 <script>
 (()=>{const b=document.getElementById('motionBtn');if(!b)return;
 let on=true;
-b.addEventListener('click',()=>{on=!on;document.body.classList.toggle('motion-paused',!on);document.body.classList.toggle('motion-forced',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Motion: ON':'Motion: OFF';document.querySelectorAll('.human-video').forEach(v=>{if(!on){v.pause();}else if(v.closest('.slide.active')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const p=v.play();if(p&&p.catch)p.catch(()=>{});}});});
+b.addEventListener('click',()=>{on=!on;document.body.classList.toggle('motion-paused',!on);document.body.classList.toggle('motion-forced',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Motion: ON':'Motion: OFF';document.querySelectorAll('.human-video').forEach(v=>{if(!on){v.pause();}else if(v.closest('.slide.active')){playHumanVideo(v);}});});
 })();
 </script>
 </body></html>
