@@ -27,7 +27,8 @@ Pharmacovigilance detects, assesses, understands, and helps prevent medicine-rel
 | 12 | CADD and safety / ADMET | 1:30 |
 | 13 | Connecting both fields | 1:15 |
 | 14 | Critical appraisal and limitations | 1:15 |
-| 15 | Take-home messages | 1:00 |\n| 16 | References and questions | 0:30 |
+| 15 | Take-home messages | 1:00 |
+| 16 | References and questions | 0:30 |
 | | **Total** | **~18:15** |
 
 ## Scientific guardrails
