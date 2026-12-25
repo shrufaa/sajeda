@@ -5,7 +5,7 @@
 **Duration:** 15–20 minutes  
 **Slide language:** English  
 **Speaker notes:** Arabic  
-**Target:** 15 content/reference slides; approximately 18 minutes.
+**Target:** 16 slides including the title slide (15 numbered content/reference slides); approximately 18 minutes and 15 seconds.
 
 ## Central message
 Pharmacovigilance detects, assesses, understands, and helps prevent medicine-related harm during real-world use. Computer-aided drug design (CADD) can support earlier discovery and optimization by generating predictions about molecular activity and selected safety-related properties. The two fields are complementary; computational predictions require experimental and clinical validation.
