@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'presentation/**'
+      - 'presentation-v1/**'
       - 'index.html'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -33,9 +34,10 @@ jobs:
 
       - name: Prepare public site
         run: |
-          mkdir -p _site/presentation
+          mkdir -p _site/presentation _site/presentation-v1
           cp index.html _site/index.html
           cp presentation/index.html _site/presentation/index.html
+          cp -r presentation-v1/. _site/presentation-v1/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
