@@ -1,30 +1,30 @@
 # ساجدة — Sajeda
 
-## عنوان البحث
+## Project title
+**Pharmacovigilance in Practice: Real-World Examples and the Role of CADD in a Safer Future**
 
-Pharmacovigilance in Practice: Real-World Examples and the Role of CADD in a Safer Future
+## Presentation settings
+- Duration: 15–20 minutes (target ~18 minutes)
+- Audience: General academic audience
+- Slides: English
+- Speaker notes: Arabic
+- Format: Responsive HTML presentation using Reveal.js
+- Repository visibility: Private
 
-## الطالبة الأولى
-اليقظة الدوائية: السلاح الخفي الذي يحمي المرضى بعد وصول الدواء للسوق
+## Current deliverables
+- `presentation/index.html`: 15-slide interactive presentation with Arabic speaker notes.
+- `research/outline.md`: slide sequence, timing, central message, and scientific guardrails.
+- `research/evidence-log.md`: claim-to-source verification log.
+- `research/references.md`: selected authoritative and peer-reviewed sources.
+- `skills/`: project-specific reusable skill instructions.
 
-محتوى البحث:
-- تعريف اليقظة الدوائية بشكل جذاب ومبسط.
-- لماذا هي مهمة؟ (فوائدها العملية للمرضى والنظام الصحي).
-- النقاط الجوهرية: كيف تُكتشف الإشارات؟ دور الإبلاغ، قواعد البيانات العالمية، التحديات في ليبيا/الدول العربية.
-- لمحة سريعة مشوقة عن مثال تاريخي قوي (مثل Vioxx أو الثاليدوميد) عشان توضح الفكرة من البداية وتجعل العرض حيّاً.
+## Core message
+Pharmacovigilance monitors and helps prevent medicine-related harm in real-world use. CADD can support early drug discovery and optimization, including computational exploration of activity and selected safety-related properties. They are complementary, and computational predictions must be experimentally and clinically validated.
 
-## الطالبة الثانية
-ليبراكس تحت المجهر: لماذا ما زال منتشراً رغم المخاطر المعروفة؟
-
-محتوى البحث:
-- التركيبة والآلية (Clidinium + Chlordiazepoxide) وتأثيره على محور الدماغ-الأمعاء.
-- ملف السلامة الكامل: الاعتماد، العبء المضاد للكولين، التأثير على الذاكرة وكبار السن.
-- أنماط الاستخدام الخاطئ الشائعة محلياً، وكيف تساهم اليقظة في كشفها ومواجهتها.
-
-## الطالبة الثالثة
-دروس حية من اليقظة الدوائية ودور التصميم الدوائي بمساعدة الحاسوب (CADD)
-
-محتوى البحث:
-- مونجارو (Tirzepatide): ماذا كشفت اليقظة بعد التسويق؟
-- أوميبرازول + مثال إضافي واحد أو اثنين (مثلاً Vioxx أو الفلوروكينولونات أو Cisapride) مع ذكر ماذا حدث مع كل دواء.
-- الربط الختامي مع CADD: كيف تساعدنا هذه التقنية على توقع الآثار الجانبية مبكراً وتقليل المفاجآت بعد التسويق.
+## Evidence principles
+- Do not invent statistics, references, study results, or patient cases.
+- Distinguish adverse events from adverse drug reactions and safety signals.
+- The Vioxx withdrawal case is attributed to long-term APPROVe trial findings.
+- CADD/ADMET predictions are not proof of clinical safety.
+- The integration of PV and CADD is presented as a conceptual research opportunity.
+- Do not upload or publish copyrighted subscription PDFs.
