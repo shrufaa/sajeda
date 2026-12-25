@@ -203,14 +203,15 @@ body.motion-paused .slide.active{--active-motion:paused}
 .chem-atmosphere{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.9}
 .chem-atmosphere .scene-art{position:absolute;width:clamp(150px,25vw,300px);height:auto;right:3%;top:10%;overflow:visible;filter:drop-shadow(0 16px 24px rgba(8,80,65,.10));animation:sceneFloat 8s ease-in-out infinite}
 .chem-atmosphere .scene-sparkles{animation:sparkleOrbit 12s linear infinite;transform-origin:130px 125px}
-.scene-shield .scene-art{animation-duration:9s}
-.scene-report .scene-art{right:5%;top:13%;animation:reportRise 7s ease-in-out infinite}
-.scene-network .scene-art{animation:networkPulse 6s ease-in-out infinite}
-.scene-timeline .scene-art{animation:timelineDrift 8s ease-in-out infinite}
-.scene-capsule .scene-art{animation:capsuleDrift 7s ease-in-out infinite}
-.scene-database .scene-art{animation:databaseBreathe 6s ease-in-out infinite}
-.scene-protein .scene-art{animation:proteinWave 8s ease-in-out infinite}
-.scene-admet .scene-art{animation:admetRotate 18s linear infinite}
+/* The scene-* classes live on the wrapper; target the SVG from that wrapper. */
+.chem-atmosphere.scene-1 .scene-art{animation:sceneFloat 9s ease-in-out infinite}
+.chem-atmosphere.scene-2 .scene-art{right:5%;top:13%;animation:reportRise 7s ease-in-out infinite}
+.chem-atmosphere.scene-3 .scene-art{animation:networkPulse 6s ease-in-out infinite}
+.chem-atmosphere.scene-4 .scene-art{animation:timelineDrift 8s ease-in-out infinite}
+.chem-atmosphere.scene-5 .scene-art{animation:capsuleDrift 7s ease-in-out infinite}
+.chem-atmosphere.scene-6 .scene-art{animation:databaseBreathe 6s ease-in-out infinite}
+.chem-atmosphere.scene-7 .scene-art{animation:proteinWave 8s ease-in-out infinite}
+.chem-atmosphere.scene-8 .scene-art{animation:admetRotate 18s linear infinite}
 @keyframes sceneFloat{0%,100%{transform:translate3d(0,0,0) rotate(-3deg)}50%{transform:translate3d(-12px,-17px,0) rotate(3deg)}}
 @keyframes reportRise{0%,100%{transform:translateY(8px) rotate(-2deg)}50%{transform:translateY(-15px) rotate(2deg)}}
 @keyframes networkPulse{0%,100%{transform:scale(.96)}50%{transform:scale(1.04)}}
