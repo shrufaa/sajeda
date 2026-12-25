@@ -1,30 +1,141 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Academic presentation: practical pharmacovigilance, real-world examples, and CADD.">
 <title>Pharmacovigilance in Practice | Sajeda</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/white.css">
 <style>
-:root{--r-heading-color:#123b52;--r-link-color:#087e8b}
-.reveal{font-size:30px}.reveal h1{font-size:2.1em}.reveal h2{font-size:1.45em}
-.reveal p,.reveal li{line-height:1.45}.eyebrow{color:#087e8b;letter-spacing:.13em;font-size:.48em;font-weight:700}
-.subtitle{color:#526775;font-size:.8em;max-width:28em;margin:1em auto!important}
-.note{color:#687985;font-size:.52em}.placeholder{border:1px dashed #8ca6b2;border-radius:14px;padding:.7em;color:#526775;font-size:.68em}
-.rtl{direction:rtl;text-align:right}@media(max-width:600px){.reveal{font-size:22px}}
+:root{--r-heading-color:#123b52;--r-link-color:#087e8b;--r-selection-background-color:#b8e3df}
+.reveal{font-size:29px;color:#203744}.reveal h1{font-size:2.05em}.reveal h2{font-size:1.42em}.reveal h3{font-size:1em}
+.reveal p,.reveal li{line-height:1.4}.reveal ul{display:block}.reveal li{margin:.28em 0}
+.kicker{font-size:.46em;letter-spacing:.16em;text-transform:uppercase;color:#087e8b;font-weight:800}
+.sub{font-size:.78em;color:#526775;max-width:28em;margin:1em auto!important}
+.small{font-size:.48em!important;color:#657985}.source{font-size:.42em!important;color:#607681;margin-top:1.1em!important}
+.panel{background:#eef5f6;border-left:5px solid #087e8b;border-radius:12px;padding:.65em .9em;text-align:left;font-size:.7em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}.tile{background:#eef5f6;border-radius:14px;padding:.7em;font-size:.72em}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:1em 0}.step{background:#eaf3f4;border:1px solid #b8d1d5;border-radius:12px;padding:.55em .7em;font-size:.68em}.arrow{color:#087e8b;font-weight:800}
+.metric{font-size:1.5em;color:#087e8b;font-weight:800}.rtl{direction:rtl;text-align:right;font-size:.62em;color:#40545f}
+.reveal a{color:#087e8b}.reveal .slides section{text-align:center}
+@media(max-width:650px){.reveal{font-size:21px}.cols{grid-template-columns:1fr}.tile{font-size:.78em}}
 </style>
 </head>
 <body><div class="reveal"><div class="slides">
-<section><p class="eyebrow">SAJEDA · ACADEMIC PRESENTATION</p><h1>Pharmacovigilance in Practice</h1><p class="subtitle">Real-World Examples and the Role of CADD in a Safer Future</p><p class="note">Presenter: [Name] · Institution: [Institution] · [Date]</p><aside class="notes">Introduce the medicine-safety challenge and the connection between pharmacovigilance practice and computer-aided drug design.</aside></section>
-<section><p class="eyebrow">01 · CONTEXT</p><h2>Medicine safety is a life-cycle responsibility</h2><div class="placeholder">Add a sourced visual: discovery → development → authorization → clinical use → ongoing safety monitoring.</div><aside class="notes">Explain why safety monitoring continues after authorization. Add authoritative references before finalizing.</aside></section>
-<section><p class="eyebrow">02 · OBJECTIVES</p><h2>What this presentation will address</h2><ul><li>Core pharmacovigilance activities and data sources</li><li>Lessons from documented real-world safety examples</li><li>How CADD may contribute to safer drug design</li><li>Opportunities, limitations, and validation</li></ul></section>
-<section><p class="eyebrow">03 · PRACTICE</p><h2>The pharmacovigilance safety cycle</h2><div class="placeholder">Diagram: collect reports → assess cases → detect/evaluate signals → take action → communicate → continue monitoring.</div><p class="note">Definitions and process details require authoritative citations.</p></section>
-<section><p class="eyebrow">04 · REAL-WORLD EVIDENCE</p><h2>Learning from documented safety cases</h2><div class="placeholder">Case study placeholders. Select examples after checking primary studies and official regulator records.</div></section>
-<section><p class="eyebrow">05 · COMPUTATIONAL APPROACHES</p><h2>Where CADD may contribute</h2><div class="placeholder">Diagram: molecular/target information → computational prediction → experimental testing → clinical evidence → ongoing monitoring.</div><p class="note">CADD means computer-aided drug design. Predictions are not proof of clinical safety.</p></section>
-<section><p class="eyebrow">06 · CRITICAL APPRAISAL</p><h2>Promise must be matched by validation</h2><ul><li>Data quality, bias, and missing information</li><li>Model uncertainty and generalizability</li><li>Experimental and clinical validation</li><li>Ethical and regulatory considerations</li></ul></section>
-<section><p class="eyebrow">07 · TAKE-HOME MESSAGE</p><h2>A safer future requires complementary evidence</h2><p class="subtitle">Pharmacovigilance evaluates medicine safety in use; CADD can help generate and test hypotheses earlier in development. Both require rigorous validation.</p></section>
-<section><p class="eyebrow">REFERENCES</p><h2>Selected references</h2><div class="placeholder">To be populated only with verified sources recorded in the evidence log.</div></section>
+<section>
+<p class="kicker">SAJEDA · ACADEMIC PRESENTATION</p>
+<h1>Pharmacovigilance in Practice</h1>
+<p class="sub">Real-World Examples and the Role of CADD in a Safer Future</p>
+<p class="small">Presenter: [Name] · Institution: [Institution] · [Date]</p>
+<aside class="notes">المدة المقترحة: 45 ثانية. ابدأ بسؤال: هل تكفي التجارب السريرية وحدها لمعرفة كل مخاطر الدواء؟ وضّح أن العرض يربط بين متابعة سلامة الدواء بعد الاستخدام وبين الأدوات الحاسوبية التي قد تساعد على تصميم مركبات أكثر أمانًا.</aside>
+</section>
+<section>
+<p class="kicker">01 · THE BIG PICTURE</p><h2>Drug safety is a life-cycle responsibility</h2>
+<div class="flow"><span class="step">Discovery</span><span class="arrow">→</span><span class="step">Preclinical</span><span class="arrow">→</span><span class="step">Clinical trials</span><span class="arrow">→</span><span class="step">Authorization</span><span class="arrow">→</span><span class="step">Real-world use</span></div>
+<div class="panel">Pre-approval studies cannot fully represent every patient, comorbidity, co-medication, duration of exposure, or rare outcome.</div>
+<p class="source">Source: WHO, What is Pharmacovigilance? <a href="https://www.who.int/teams/regulation-prequalification/regulation-and-safety/Pharmacovigilance" target="_blank">WHO</a></p>
+<aside class="notes">المدة: دقيقة. اشرح أن التجارب قبل الترخيص ضرورية لكنها تجرى على أعداد منتقاة ولمدد محددة. لذلك قد لا تظهر الأحداث النادرة أو المتأخرة أو المرتبطة بفئات لم تكن ممثلة بما يكفي. المراقبة تستمر طوال دورة حياة الدواء.</aside>
+</section>
+<section>
+<p class="kicker">02 · LEARNING OBJECTIVES</p><h2>By the end of this presentation</h2>
+<ul><li>Define pharmacovigilance and its core activities.</li><li>Explain how safety information becomes a signal and then an action.</li><li>Learn from documented real-world safety examples.</li><li>Describe CADD approaches relevant to safer drug design.</li><li>Evaluate opportunities, limitations, and validation needs.</li></ul>
+<aside class="notes">المدة: 45 ثانية. قدّم الأهداف باعتبارها خريطة العرض: نفهم النظام أولًا، ثم نرى أمثلة عملية، ثم نناقش أين يمكن للحوسبة أن تضيف قيمة وأين تتوقف حدودها.</aside>
+</section>
+<section>
+<p class="kicker">03 · DEFINITION</p><h2>What is pharmacovigilance?</h2>
+<p class="sub">“The science and activities relating to the detection, assessment, understanding and prevention of adverse effects or any other medicine-related problem.”</p>
+<p class="small">World Health Organization (WHO)</p>
+<div class="cols"><div class="tile"><b>Purpose</b><br>Protect patients and public health.</div><div class="tile"><b>Outcome</b><br>Maintain a favorable benefit–risk balance.</div></div>
+<p class="source"><a href="https://www.who.int/teams/regulation-prequalification/regulation-and-safety/Pharmacovigilance" target="_blank">WHO Pharmacovigilance</a></p>
+<aside class="notes">المدة: دقيقة. اقرأ التعريف بالإنجليزية ثم اشرحه بالعربية. ركّز على أربعة أفعال: الكشف، التقييم، الفهم، الوقاية. اليقظة الدوائية ليست مجرد استقبال بلاغات؛ بل منظومة تحول المعلومات إلى فهم وقرارات تقلل الضرر.</aside>
+</section>
+<section>
+<p class="kicker">04 · CORE CONCEPTS</p><h2>From an event to a safety decision</h2>
+<div class="cols"><div class="tile"><b>Adverse event (AE)</b><br>An unfavorable medical occurrence after a medicine is used; causality is not necessarily established.</div><div class="tile"><b>Adverse drug reaction (ADR)</b><br>A harmful and unintended response for which a causal relationship is at least reasonably possible.</div><div class="tile"><b>Safety signal</b><br>Information suggesting a new or changed possible causal association that warrants assessment.</div><div class="tile"><b>Risk minimization</b><br>Measures intended to prevent or reduce harm and support safer use.</div></div>
+<p class="source">Terminology should be aligned with applicable WHO / ICH / regulator guidance.</p>
+<aside class="notes">المدة: دقيقة و15 ثانية. وضّح الفرق المهم: الحدث الضار لا يثبت وحده أن الدواء سببه. البلاغ قد يساهم في تكوين إشارة، والإشارة تحتاج تقييمًا قبل اتخاذ قرار. هذا التمييز يمنع المبالغة في تفسير قواعد بيانات البلاغات.</aside>
+</section>
+<section>
+<p class="kicker">05 · THE PRACTICAL WORKFLOW</p><h2>The pharmacovigilance cycle</h2>
+<div class="flow"><span class="step">Collect</span><span class="arrow">→</span><span class="step">Validate & code</span><span class="arrow">→</span><span class="step">Detect signal</span><span class="arrow">→</span><span class="step">Assess</span><span class="arrow">→</span><span class="step">Act</span><span class="arrow">→</span><span class="step">Communicate</span></div>
+<div class="panel">Possible actions: update product information, issue safety communications, conduct further studies, introduce risk-minimization measures, or in exceptional cases withdraw a product.</div>
+<p class="source">Source: <a href="https://ich.org/guidelines/e2e/" target="_blank">ICH E2E Pharmacovigilance Planning</a></p>
+<aside class="notes">المدة: دقيقة و15 ثانية. اشرح الخطوات بالتسلسل. بعد جمع البلاغات يتم التحقق من اكتمالها وترميزها، ثم تحليلها. الإشارة ليست حكمًا نهائيًا؛ بل بداية تقييم قد يحتاج بيانات إضافية ودراسات وبائية أو سريرية. ثم تأتي الاستجابة والتواصل ومتابعة أثر الإجراء.</aside>
+</section>
+<section>
+<p class="kicker">06 · DATA IN PRACTICE</p><h2>Where does safety information come from?</h2>
+<div class="cols"><div class="tile"><b>Passive surveillance</b><br>Spontaneous reports from patients, clinicians, and companies.</div><div class="tile"><b>Active surveillance</b><br>Planned monitoring using healthcare records, claims, registries, or cohorts.</div><div class="tile"><b>Clinical evidence</b><br>Trials, observational studies, and post-authorization safety studies.</div><div class="tile"><b>Context</b><br>Exposure, outcomes, medical history, co-medications, and population characteristics.</div></div>
+<p class="source">FDA: <a href="https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence" target="_blank">Real-World Evidence</a> · <a href="https://www.fda.gov/drugs/surveillance-post-drug-approval-activities/postmarketing-surveillance-programs" target="_blank">Postmarketing Surveillance</a></p>
+<aside class="notes">المدة: دقيقة و15 ثانية. قارن البلاغات التلقائية التي قد تكشف أحداثًا غير متوقعة لكنها تعاني نقص الإبلاغ وغياب مقام التعرض، بالمراقبة النشطة التي تستخدم بيانات الرعاية الصحية ويمكن أن تساعد في تقدير معدلات الحدوث عند تصميمها جيدًا. لا توجد قاعدة بيانات واحدة تجيب عن كل الأسئلة.</aside>
+</section>
+<section>
+<p class="kicker">07 · REAL-WORLD CASE 1</p><h2>Thalidomide: a turning point in medicine safety</h2>
+<div class="cols"><div class="tile"><div class="metric">1950s–1960s</div>Use as a sedative and for pregnancy-related nausea in several countries.</div><div class="tile"><div class="metric">1961</div>Reports and clinical observations linked exposure during pregnancy with severe congenital abnormalities; the drug was withdrawn in many markets.</div></div>
+<div class="panel">Lesson: pre-market assumptions of safety are not enough. Pregnancy exposure, vulnerable populations, systematic reporting, and independent evaluation matter.</div>
+<p class="source">Sources: <a href="https://www.who.int/teams/regulation-prequalification/regulation-and-safety/pharmacovigilance/networks/pidm" target="_blank">WHO PIDM</a> · <a href="https://health.ec.europa.eu/medicinal-products/eu-pharmaceutical-legal-framework/history-eu-pharmaceutical-policy_en" target="_blank">European Commission: regulatory history</a></p>
+<aside class="notes">المدة: دقيقة و30 ثانية. اعرض الحالة باحترام ودون صور صادمة. الثاليدوميد مثال تاريخي على أن المخاطر الخاصة بالحمل قد لا تُكتشف في التجارب المعتادة. أدت الأزمة إلى ضغط دولي من أجل جمع منهجي للمعلومات وتطوير أنظمة أقوى لتقييم الأدوية ومراقبتها. تجنب اختزال التطور التنظيمي في سبب واحد؛ لكنها كانت نقطة تحول محورية.</aside>
+</section>
+<section>
+<p class="kicker">08 · REAL-WORLD CASE 2</p><h2>Rofecoxib (Vioxx): cardiovascular risk</h2>
+<div class="flow"><span class="step">Long-term trial (APPROVe)</span><span class="arrow">→</span><span class="step">Higher risk of confirmed thrombotic CV events</span><span class="arrow">→</span><span class="step">Worldwide withdrawal · 30 Sep 2004</span></div>
+<div class="panel">The case illustrates why long-term outcomes and continued benefit–risk reassessment matter—even after a medicine has been authorized and widely used.</div>
+<p class="source">Sources: <a href="https://www.ema.europa.eu/en/news/european-medicines-agency-statement-following-withdrawal-vioxx-rofecoxib" target="_blank">EMA statement (2004)</a> · <a href="https://www.sec.gov/Archives/edgar/data/64978/000129993304000969/exhibit1.htm" target="_blank">APPROVe withdrawal announcement</a></p>
+<aside class="notes">المدة: دقيقة و30 ثانية. اشرح أن قرار سحب روفيكوكسيب ارتبط ببيانات تجربة APPROVe طويلة الأمد التي أظهرت زيادة في أحداث قلبية وعائية خثرية مؤكدة مقارنة بالدواء الوهمي بعد فترة من العلاج. لا تقل إن البلاغات التلقائية وحدها سببت السحب؛ الدليل الحاسم هنا كان بيانات تجربة عشوائية طويلة الأمد، ثم جاءت مراجعات الجهات التنظيمية وتقييم الفئة الدوائية.</aside>
+</section>
+<section>
+<p class="kicker">09 · MODERN SURVEILLANCE</p><h2>FDA Sentinel: learning from real-world data</h2>
+<div class="cols"><div class="tile"><div class="metric">2008</div>FDA launched the Sentinel Initiative.</div><div class="tile"><div class="metric">Active</div>Uses distributed healthcare data to monitor medical-product safety.</div></div>
+<p class="sub">Sentinel complements spontaneous reporting; it does not replace clinical judgment or other evidence sources.</p>
+<p class="source"><a href="https://www.fda.gov/safety/fdas-sentinel-initiative/fdas-sentinel-initiative-background" target="_blank">FDA Sentinel background</a></p>
+<aside class="notes">المدة: دقيقة و15 ثانية. Sentinel مثال على المراقبة النشطة؛ فهو يستفيد من قواعد بيانات رعاية صحية متعددة لتحليل أنماط التعرض والنتائج. وضّح الفرق بين اكتشاف إشارة وبين إثبات علاقة سببية. كما أن البيانات الواقعية تتطلب تعريفات دقيقة للنتائج وضبط العوامل المربكة وجودة البيانات.</aside>
+</section>
+<section>
+<p class="kicker">10 · THE COMPUTATIONAL DIMENSION</p><h2>What is CADD?</h2>
+<p class="sub"><b>Computer-Aided Drug Design</b> uses computational methods to support the discovery and optimization of candidate molecules.</p>
+<div class="cols"><div class="tile"><b>Structure-based design</b><br>Uses 3D information about a biological target, for example molecular docking.</div><div class="tile"><b>Ligand-based design</b><br>Learns from known active molecules, for example similarity searching and QSAR.</div></div>
+<p class="source">Background review: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3880464/" target="_blank">Computational Methods in Drug Discovery</a></p>
+<aside class="notes">المدة: دقيقة و15 ثانية. اشرح أن CADD لا يعني برنامجًا واحدًا. التصميم المعتمد على البنية يستفيد من شكل الهدف الحيوي وتفاعله مع الجزيئات. أما التصميم المعتمد على الليغاند فيستفيد من مركبات معروفة ونماذج تربط البنية بالنشاط. الهدف غالبًا تسريع ترتيب المرشحين وتحسينهم قبل الاختبار المعملي.</aside>
+</section>
+<section>
+<p class="kicker">11 · CADD AND SAFETY</p><h2>How can computation support safer design?</h2>
+<div class="flow"><span class="step">Molecular structure</span><span class="arrow">→</span><span class="step">Target / off-target analysis</span><span class="arrow">→</span><span class="step">ADMET & toxicity models</span><span class="arrow">→</span><span class="step">Prioritize candidates</span></div>
+<div class="panel"><b>ADMET</b> = Absorption, Distribution, Metabolism, Excretion and Toxicity. In-silico predictions can flag hypotheses for testing; they do not certify a molecule as safe.</div>
+<aside class="notes">المدة: دقيقة و30 ثانية. اربط التصميم بالسلامة: يمكن فحص احتمالات التفاعل مع أهداف غير مقصودة، وتقدير خصائص الامتصاص والتوزيع والاستقلاب والإطراح والسمية. هذه التنبؤات تساعد في ترتيب المركبات أو استبعاد مرشحين مبكرًا، لكنها تعتمد على بيانات النماذج وجودتها ولا تغني عن التجارب المخبرية والحيوانية والسريرية حسب المتطلبات.</aside>
+</section>
+<section>
+<p class="kicker">12 · CONNECTING THE TWO FIELDS</p><h2>A complementary safety loop</h2>
+<div class="flow"><span class="step">CADD hypothesis</span><span class="arrow">→</span><span class="step">Lab & preclinical testing</span><span class="arrow">→</span><span class="step">Clinical development</span><span class="arrow">→</span><span class="step">Real-world monitoring</span></div>
+<div class="flow"><span class="step">Safety signal</span><span class="arrow">→</span><span class="step">Mechanistic investigation</span><span class="arrow">→</span><span class="step">Model refinement / new design</span></div>
+<p class="small">Conceptual integration: an opportunity for cross-disciplinary research—not an established automated pipeline.</p>
+<aside class="notes">المدة: دقيقة و15 ثانية. هذه شريحة مفاهيمية وليست ادعاء بأن هناك نظامًا موحدًا يعمل آليًا. اشرح دورة التعلم: قد تثير إشارة سلامة سؤالًا عن آلية جزيئية أو هدف غير مقصود، ويمكن استخدام الأدوات الحاسوبية لتوليد فرضيات، ثم اختبارها تجريبيًا. والنتائج اللاحقة تعود لتحسين النماذج وتصميم الأدوية.</aside>
+</section>
+<section>
+<p class="kicker">13 · CRITICAL APPRAISAL</p><h2>What computation cannot tell us alone</h2>
+<ul><li>Predictions depend on training data and model assumptions.</li><li>Biology is dynamic; simplified models may miss context.</li><li>Bias, missing data, and confounding affect real-world evidence.</li><li>Clinical relevance requires experimental and human evidence.</li><li>Explainability, reproducibility, privacy, and regulation matter.</li></ul>
+<p class="source">CADD limitations review: <a href="https://pubmed.ncbi.nlm.nih.gov/40175052/" target="_blank">Sur & Nimesh (2025)</a></p>
+<aside class="notes">المدة: دقيقة و15 ثانية. شدد على أن النموذج قد يعطي تنبؤًا جيدًا ضمن بيانات التدريب لكنه يفشل في مركبات أو مجموعات جديدة. وفي بيانات العالم الحقيقي قد تظهر عوامل مربكة أو أخطاء ترميز. لذلك نحتاج تحققًا خارجيًا، وتكرارًا، وتجارب مناسبة، وشفافية في حدود النموذج.</aside>
+</section>
+<section>
+<p class="kicker">14 · TAKE-HOME MESSAGES</p><h2>Towards a safer future</h2>
+<div class="cols"><div class="tile"><b>Pharmacovigilance</b><br>Detects, evaluates, and helps prevent harm during real-world use.</div><div class="tile"><b>CADD</b><br>Can help prioritize and optimize candidate molecules before clinical use.</div></div>
+<p class="sub">The strongest safety strategy combines sound science, quality data, human expertise, regulatory oversight, and continuous learning.</p>
+<aside class="notes">المدة: دقيقة. لخّص: اليقظة الدوائية تحمي المرضى عبر التعلم من الاستخدام الواقعي. CADD يمكن أن يدعم مراحل الاكتشاف والتطوير عبر التنبؤات الحاسوبية. لا أحد منهما كافٍ وحده؛ المستقبل الأكثر أمانًا يحتاج تكاملًا وتحققًا ومشاركة بين التخصصات.</aside>
+</section>
+<section>
+<p class="kicker">15 · REFERENCES</p><h2>Selected authoritative sources</h2>
+<ul class="small">
+<li>WHO. Pharmacovigilance: definition and overview.</li>
+<li>WHO. Programme for International Drug Monitoring (PIDM).</li>
+<li>ICH. E2E: Pharmacovigilance Planning (2004).</li>
+<li>EMA. Statement following withdrawal of Vioxx (2004).</li>
+<li>FDA. Sentinel Initiative background.</li>
+<li>FDA. Real-World Evidence and postmarketing surveillance.</li>
+<li>Computational Methods in Drug Discovery (2014).</li>
+<li>Sur & Nimesh. Challenges and limitations of CADD (2025).</li>
+</ul>
+<p class="source">Full links and evidence notes: see research/references.md in the Sajeda repository.</p>
+<aside class="notes">اختم بالشكر والأسئلة. إذا سُئلت عن المراجع، وضّح أن المصادر الرسمية استُخدمت للتعريفات والإجراءات التنظيمية، وأن مراجعات CADD استُخدمت لشرح الأساليب والقيود.</aside>
+</section>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
 <script>Reveal.initialize({hash:true,slideNumber:"c/t",controls:true,progress:true,center:true,transition:"fade",backgroundTransition:"fade",width:1280,height:720,margin:.08,minScale:.35,maxScale:1.5});</script>
