@@ -9,10 +9,10 @@
 - Slides: English
 - Speaker notes: Arabic
 - Format: Responsive HTML presentation using Reveal.js 5.2.1
-- Repository visibility: Private
+- Repository visibility: Public (GitHub Pages is published on the free public-repository setup)
 
 ## Main deliverables
-- `presentation/index.html`: 15-slide interactive presentation with Arabic speaker notes and navigation.
+- `presentation/index.html`: 16-slide interactive presentation with Arabic speaker notes and navigation.
 - `presentation/speaker-notes-ar.md`: Full Arabic speaking script and likely Q&A.
 - `research/outline.md`: Slide sequence, timing, central message and scientific guardrails.
 - `research/literature-review.md`: Curated literature matrix, key findings and interpretation cautions.
