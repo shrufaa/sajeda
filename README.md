@@ -44,4 +44,4 @@ Open `presentation/index.html` in a modern browser. The slide framework and them
 5. Check local requirements for attribution of any third-party visuals.
 
 ## GitHub Pages
-This repository is private. GitHub Pages availability depends on the account plan and repository settings. On GitHub Free, Pages is available for public repositories; a private repository requires an eligible paid plan. The project repository has intentionally been kept private. Do not change its visibility just to publish the presentation without the owner's explicit approval.
+The presentation is published at https://shrufaa.github.io/sajeda/ using GitHub Pages from this public repository. The deployment workflow is defined in `.github/workflows/pages.yml` and publishes the presentation when relevant files change on `main`.
