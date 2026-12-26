@@ -1,6 +1,6 @@
 # References — Sajeda (Vancouver style)
 
-**Verified reference set for the 15–20 minute presentation.** Bibliographic metadata and links checked against publisher pages, PubMed/PMC, official drug labels, or regulator records on 26 December 2026. Open-access status is stated only where confirmed. This is a selected bibliography, not an exhaustive systematic review.
+**Verified reference set for the 15–20 minute presentation.** Metadata and links checked against publisher pages, PubMed/PMC, official drug labels, or regulator records on 26 December 2026. Open-access status is stated only where confirmed. Selected bibliography, not a systematic review.
 
 ## Pharmacovigilance foundations and signal detection
 
@@ -28,7 +28,7 @@
 
 ## Real-world medicine safety cases
 
-
+11. University of Cambridge. A history of thalidomide in India. Med Hist. 2023;67(3):228-246. doi:10.1017/mdh.2023.27. Open access: https://www.cambridge.org/core/journals/medical-history/article/history-of-thalidomide-in-india/39FF6D448F617BC3B1A4A31AD568F473
 
 12. Khurana A, Rabbani SA, El-Tanani M, Arora MK, Sharma S, Dubey H, et al. Safety profile of tirzepatide: a real-world pharmacovigilance analysis of EudraVigilance database. Clin Epidemiol Glob Health. 2024;30:101805. doi:10.1016/j.cegh.2024.101805. Open access: https://www.sciencedirect.com/science/article/pii/S2213398424003026
 
@@ -44,15 +44,17 @@
 
 18. European Medicines Agency. Statement following withdrawal of Vioxx (rofecoxib). 6 October 2004. https://www.ema.europa.eu/en/news/european-medicines-agency-statement-following-withdrawal-vioxx-rofecoxib
 
-19. University of Cambridge. A history of thalidomide in India. Med Hist. 2023;67(3):228-246. doi:10.1017/mdh.2023.27. Open access: https://www.cambridge.org/core/journals/medical-history/article/history-of-thalidomide-in-india/39FF6D448F617BC3B1A4A31AD568F473
-
 ## CADD, ADMET and computational safety
 
-20. Lee JW, Maria-Solano MA, Vu TNL, Yoon S, Choi S. Big data and artificial intelligence (AI) methodologies for computer-aided drug design (CADD). Biochem Soc Trans. 2022;50(1):241-252. doi:10.1042/BST20211240. Open access: https://pmc.ncbi.nlm.nih.gov/articles/PMC9022974/
+19. Lee JW, Maria-Solano MA, Vu TNL, Yoon S, Choi S. Big data and artificial intelligence (AI) methodologies for computer-aided drug design (CADD). Biochem Soc Trans. 2022;50(1):241-252. doi:10.1042/BST20211240. Open access: https://pmc.ncbi.nlm.nih.gov/articles/PMC9022974/
+
+20. Yang S, Kar S. Application of artificial intelligence and machine learning in early detection of adverse drug reactions (ADRs) and drug-induced toxicity. Artif Intell Chem. 2023;1(2):100011. doi:10.1016/j.aichem.2023.100011. Open access: https://www.sciencedirect.com/science/article/pii/S2949747723000118
 
 21. Ekins S, Lane TR, Urbina F, Puhl AC. In silico ADME/tox comes of age: twenty years later. Xenobiotica. 2024;54(7):352-358. doi:10.1080/00498254.2023.2245049. https://pubmed.ncbi.nlm.nih.gov/37539466/
 
 22. Bueso-Bordils JI, Antón-Fos GM, Martín-Algarra R, Alemán-López PA. Overview of computational toxicology methods applied in drug and green chemical discovery. J Xenobiot. 2024;14(4):1901-1918. doi:10.3390/jox14040101. Open access: https://pmc.ncbi.nlm.nih.gov/articles/PMC11677645/
+
+23. Sur S, Nimesh H. Challenges and limitations of computer-aided drug design. Adv Pharmacol. 2025;103:415-428. doi:10.1016/bs.apha.2025.02.002. PubMed: https://pubmed.ncbi.nlm.nih.gov/40175052/
 
 ## Interpretation notes
 
