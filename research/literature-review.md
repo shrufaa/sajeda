@@ -1,37 +1,51 @@
 # Literature review matrix — Sajeda
 
-**Scope:** focused academic overview for a 15–20 minute presentation. This is a curated narrative selection, not a PRISMA systematic review.
+**Scope:** focused narrative review for a 15–20 minute academic presentation. This is not a PRISMA systematic review. Evidence was checked against publisher records, PubMed/PMC, official labels and regulator documents on 26 December 2026.
 
 ## Core evidence matrix
 
-| Theme | Selected source | Study type / scope | What it contributes | Cautions for presentation |
-|---|---|---|---|---|
-| Pharmacovigilance foundations | WHO, *What is Pharmacovigilance?* | Official guidance | Defines pharmacovigilance as detection, assessment, understanding and prevention of adverse effects and medicine-related problems. | Use the WHO wording for the core definition; distinguish monitoring from proof of causality. |
-| International safety monitoring | WHO Programme for International Drug Monitoring | Official programme | Describes international collaboration and the role of VigiBase / individual case safety reports. | Spontaneous reports are useful for signal generation but do not, alone, establish incidence or causality. |
-| Safety planning | ICH E2E, *Pharmacovigilance Planning* (2004) | Harmonised guideline | Supports structured safety specification and pharmacovigilance planning. | Check current local regulatory requirements before applying operationally. |
-| AI in ADE extraction | Li Y, Tao W, Li Z, Sun Z, Li F, Fenton S, Xu H, Tao C. (2024). *Artificial intelligence-powered pharmacovigilance...* Journal of Biomedical Informatics, 104621. DOI: 10.1016/j.jbi.2024.104621. | Methodological review; 12 included articles | Reviews ML/DL extraction of adverse drug events from clinical text and related sources; compares NER, relation classification and end-to-end tasks. | The review focuses on information extraction and benchmark datasets, not proof that AI improves patient outcomes in routine practice. |
-| AI use cases | Syrowatka A, Song W, Amato MG, et al. (2022). *Key use cases for artificial intelligence to reduce the frequency of adverse drug events: a scoping review.* The Lancet Digital Health, 4(2), e137–e148. DOI: 10.1016/S2589-7500(21)00229-6. | Open-access scoping review; 78 articles | Maps AI opportunities for ADE prediction and early detection. The review notes that most included studies assessed technical performance, while few evaluated clinical implementation. | Avoid presenting algorithm performance as established clinical benefit. |
-| AI and early toxicity prediction | Yang S, Kar S. (2023). *Application of artificial intelligence and machine learning in early detection of adverse drug reactions (ADRs) and drug-induced toxicity.* Artificial Intelligence Chemistry, 1(2), 100011. DOI: 10.1016/j.aichem.2023.100011. | Open-access review | Summarizes AI/ML methods, databases and software for early ADR and toxicity prediction. | Early computational predictions are hypotheses for prioritizing experiments, not evidence of clinical safety. |
-| CADD and AI | Lee JW, Maria-Solano MA, Vu TNL, Yoon S, Choi S. (2022). *Big data and artificial intelligence (AI) methodologies for computer-aided drug design (CADD).* Biochemical Society Transactions, 50(1), 241–252. DOI: 10.1042/BST20211240. | Open-access review | Covers binding-site identification, structure-based virtual screening and ADMET prediction. | CADD is a collection of computational approaches; performance depends on data, target and validation. |
-| CADD limitations | Sur S, Nimesh H. (2025). *Challenges and limitations of computer-aided drug design.* Advances in Pharmacology, 103, 415–428. DOI: 10.1016/bs.apha.2025.02.002. | Review | Explains approximations in docking / molecular dynamics, structural-data limitations, ADMET prediction challenges and need for experimental validation. | Useful counterbalance to claims that computational methods can certify safety. |
-| Vioxx / rofecoxib | EMA (2004) statement and APPROVe trial announcement filed with SEC | Regulatory statement and trial-related announcement | Supports the historical account that long-term APPROVe findings identified increased thrombotic cardiovascular events and preceded worldwide withdrawal. | Do not attribute withdrawal solely to spontaneous reports; describe the long-term trial evidence accurately. |
-| Thalidomide | WHO PIDM and European Commission regulatory history | Official historical / programme sources | Supports the use of thalidomide as a turning point in drug safety and regulation. | Avoid unsupported casualty counts and sensational imagery. |
-| Active surveillance | FDA Sentinel Initiative | Official FDA programme | Illustrates active post-market monitoring using distributed healthcare data. | Sentinel complements, rather than replaces, spontaneous reports and other evidence. |
+| Theme | Selected evidence | Contribution | Interpretation / limitation |
+|---|---|---|---|
+| Pharmacovigilance definition | WHO Pharmacovigilance | Official definition: detection, assessment, understanding and prevention of adverse effects and other medicine-related problems. | Monitoring is not the same as proving causality. |
+| International reporting | WHO Programme for International Drug Monitoring | Explains international collaboration and VigiBase / individual case safety reports. | Spontaneous reports generate signals; they do not independently estimate incidence or establish causality. |
+| Safety planning | ICH E2E (2004) | Framework for safety specification and pharmacovigilance planning. | Local regulatory requirements may differ or be updated. |
+| Signal detection | Ibrahim H, et al. (2021), Artificial Intelligence in the Life Sciences 1:100005. DOI: 10.1016/j.ailsci.2021.100005. | Open-access review of informatics approaches to detecting drug–drug interaction signals across data sources. | A signal is a hypothesis requiring assessment. |
+| Knowledge graphs | Hauben M, et al. (2024), Clinical Therapeutics 46:544–554. DOI: 10.1016/j.clinthera.2024.06.003. | Scoping review of 47 papers on knowledge graphs for ADR and interaction signal detection. | Reported performance varies; comparisons with conventional methods remain limited. |
+| AI and text mining | Li Y, et al. (2024), Journal of Biomedical Informatics 152:104621. DOI: 10.1016/j.jbi.2024.104621. | Methodological review of ML/DL for extracting adverse drug events from clinical text and benchmark datasets. | It evaluates extraction tasks, not proven improvement in clinical outcomes. |
+| AI and big data | Shamim MA, et al. (2024), Journal of Medicine, Surgery, and Public Health 3:100139. DOI: 10.1016/j.glmedi.2024.100139. | Discusses under-reporting and opportunities for big-data/AI methods in patient safety. | Under-reporting estimates vary by setting and method; do not generalize a single estimate to Libya. |
+| Libya | Atia A, Botto A, Alarbi S. (2021), Eastern Mediterranean Health Journal 27(7):693–697. DOI: 10.26719/2021.27.7.693. | Cross-sectional survey in Tripoli: 408 pharmacists responded; 28.9% correctly defined pharmacovigilance and 14.7% knew of the national centre. | Study is geographically limited to Tripoli and describes pharmacists surveyed in 2019–2020, not all Libyan healthcare workers or current national performance. |
+| Librax label | DailyMed LIBRAX label, updated 13 January 2023. | Confirms fixed combination: chlordiazepoxide (benzodiazepine) + clidinium (anticholinergic); details dependence, withdrawal, sedation and anticholinergic risks. | A label describes recognized risks, not their frequency in the Libyan population. |
+| Older adults | 2023 AGS Beers Criteria, J Am Geriatr Soc 71:2052–2081. DOI: 10.1111/jgs.18372. | Lists clidinium–chlordiazepoxide among drugs with strong anticholinergic properties; cumulative anticholinergic exposure is linked with cognitive decline, delirium and falls/fractures. | Beers is a clinical screening tool for older adults, not an absolute contraindication for every patient. |
+| Tirzepatide / EudraVigilance | Safety profile of tirzepatide: EudraVigilance analysis. Clin Epidemiol Glob Health. 2024;30:101805. DOI: 10.1016/j.cegh.2024.101805. | Analysed 2,102 individual case safety reports and 5,774 reported adverse-event terms; GI terms were most frequent. | Reports/terms are not confirmed patients or causal events; spontaneous-report data have reporting biases and no reliable exposure denominator. |
+| Tirzepatide / FAERS | Caruso I, et al. J Endocrinol Invest. 2024;47(11):2671–2678. DOI: 10.1007/s40618-024-02441-z. | Examined postmarketing disproportionality signals for GI, pancreato-biliary, retinal and thyroid events. | RORs are reporting disproportionality measures, not relative clinical risks; findings do not prove causation. The authors disclosed industry relationships. |
+| Tirzepatide official label | DailyMed Mounjaro label | Current label lists postmarketing reports including pancreatitis, severe GI events, hypersensitivity, volume-depletion kidney injury, ileus/obstruction and aspiration in procedural settings. | Voluntary postmarketing reports have uncertain denominators; the label explicitly cautions that frequency and causality cannot always be estimated. |
+| Omeprazole / PPI long-term use | Mir AA, et al. Life Medicine. 2024;1(2):100027. DOI: 10.1016/j.lmd.2024.100027. | Review of reported associations between prolonged PPI use and outcomes including infections, kidney outcomes, hypomagnesemia and fractures. | Many signals arise from observational data; association is not proof that omeprazole causes each outcome. Reassess ongoing indication rather than implying all long-term use is unsafe. |
+| Vioxx / rofecoxib | Bresalier RS, et al. NEJM. 2005;352:1092–1102. DOI: 10.1056/NEJMoa050493; Merck/SEC withdrawal announcement (2004); EMA statement (2004). | Long-term randomized APPROVe trial found increased confirmed thrombotic cardiovascular events; worldwide voluntary withdrawal followed on 30 September 2004. | Do not attribute withdrawal solely to spontaneous reports. |
+| Thalidomide | University of Cambridge, Medical History. 2023;67(3):228–246. DOI: 10.1017/mdh.2023.27; official regulatory histories. | Historical account of distribution, use, regulation and continuing risk controls. | Use respectful, non-sensational language and avoid unsupported global counts. |
+| CADD and AI | Lee JW, et al. Biochem Soc Trans. 2022;50(1):241–252. DOI: 10.1042/BST20211240. | Covers binding-site identification, virtual screening and ADMET prediction. | Computational outputs prioritize candidates and hypotheses; they are not proof of safety. |
+| In-silico ADMET | Ekins S, et al. Xenobiotica. 2024;54(7):352–358. DOI: 10.1080/00498254.2023.2245049. | Reviews two decades of ADME/Tox prediction and newer generative design approaches. | Model domain, molecule size and data limitations remain important. |
+| Computational toxicology | Bueso-Bordils JI, et al. J Xenobiot. 2024;14(4):1901–1918. DOI: 10.3390/jox14040101. | Open-access overview of ML/DL and computational toxicology methods. | Predictions need independent experimental validation. |
 
-## How the evidence maps to the presentation
+## Presentation mapping
 
-- **Slides 1–7:** WHO, ICH E2E, FDA Real-World Evidence, FDA postmarketing surveillance, WHO PIDM.
-- **Slides 8–9:** WHO / European Commission historical context for thalidomide; EMA and APPROVe documentation for rofecoxib.
-- **Slide 10:** FDA Sentinel.
-- **Slides 11–12:** Lee et al. (2022), Yang & Kar (2023), Sur & Nimesh (2025).
-- **Slide 13:** conceptual integration of CADD, preclinical / clinical validation and pharmacovigilance feedback. This is explicitly presented as a research opportunity, not a proven universal workflow.
-- **Slide 14:** limitations across computational models and real-world evidence.
+- **Slides 1–7:** WHO, ICH E2E, signal-detection review, AI review and international surveillance.
+- **Slide 8:** Libya: evidence-based local context; state the Tripoli sampling limitation.
+- **Slide 9:** Thalidomide: historical turning point.
+- **Slide 10:** Rofecoxib/Vioxx: long-term APPROVe trial and regulatory response.
+- **Slide 11:** Librax: fixed combination, brain–gut symptom control context, benzodiazepine dependence/withdrawal, anticholinergic burden and older-adult caution.
+- **Slide 12:** Tirzepatide/Mounjaro and Omeprazole: two postmarketing / long-term-use examples; separate signal generation from causal proof.
+- **Slide 13:** FDA Sentinel and active surveillance.
+- **Slides 14–18:** CADD, ADMET, conceptual feedback loop, limitations and take-home messages.
+- **Slide 19:** selected references and questions.
 
-## Interpretation principles
+## Scientific interpretation rules
 
-1. An adverse event is not automatically an adverse drug reaction.
-2. A safety signal is a hypothesis requiring assessment, not proof of causation.
-3. Spontaneous-report databases are valuable for signal generation but have under-reporting, stimulated reporting, missing denominators and confounding limitations.
-4. CADD / ADMET models can prioritize candidates and flag hypotheses; they cannot guarantee clinical safety.
-5. Clinical and regulatory decisions require triangulation of evidence, expert interpretation and appropriate validation.
-6. This presentation is a focused academic overview, not a systematic review or clinical guideline.
+1. An adverse event (AE) is not automatically an adverse drug reaction (ADR).
+2. A safety signal is a hypothesis that requires evaluation, not a confirmed causal association.
+3. Spontaneous-report databases are valuable for signal generation but have under-reporting, stimulated reporting, missing denominators and confounding.
+4. A reporting odds ratio (ROR) is not an incidence rate or a clinical risk ratio.
+5. Librax's benzodiazepine and anticholinergic components have distinct risk profiles; do not collapse them into one mechanism.
+6. Do not claim that Librax inevitably causes dementia. Discuss potential cognitive effects, confusion and cumulative anticholinergic burden, particularly in older adults.
+7. Do not claim that every reported long-term PPI association is a proven causal effect of omeprazole.
+8. CADD / ADMET predictions can flag hypotheses and prioritize candidates; they cannot guarantee clinical safety.
+9. The CADD–pharmacovigilance feedback loop is presented as a conceptual research opportunity, not a universally deployed automated pipeline.
