@@ -28,15 +28,15 @@
 
 ## Real-world medicine safety cases
 
-11. Bueso-Bordils JI, Antón-Fos GM, Martín-Algarra R, Alemán-López PA. Overview of computational toxicology methods applied in drug and green chemical discovery. J Xenobiot. 2024;14(4):1901-1918. doi:10.3390/jox14040101. Open access: https://www.mdpi.com/2039-4713/14/4/101
 
-12. Authors of the EudraVigilance analysis. Safety profile of tirzepatide: a real-world pharmacovigilance analysis of EudraVigilance database. Clin Epidemiol Glob Health. 2024;30:101805. doi:10.1016/j.cegh.2024.101805. Open access: https://www.sciencedirect.com/science/article/pii/S2213398424003026
+
+12. Khurana A, Rabbani SA, El-Tanani M, Arora MK, Sharma S, Dubey H, et al. Safety profile of tirzepatide: a real-world pharmacovigilance analysis of EudraVigilance database. Clin Epidemiol Glob Health. 2024;30:101805. doi:10.1016/j.cegh.2024.101805. Open access: https://www.sciencedirect.com/science/article/pii/S2213398424003026
 
 13. Caruso I, Di Gioia L, Di Molfetta S, Caporusso M, Cignarelli A, Sorice GP, et al. The real-world safety profile of tirzepatide: pharmacovigilance analysis of the FDA Adverse Event Reporting System (FAERS) database. J Endocrinol Invest. 2024;47(11):2671-2678. doi:10.1007/s40618-024-02441-z. Open full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC11473560/
 
 14. US Food and Drug Administration. Mounjaro (tirzepatide) prescribing information [Internet]. Current label available via DailyMed: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-c7e355c8cc0
 
-15. Mir AA, Wani ZA, Bhat AR, Fahelelbom KM, Kumar A, Ahmed S. Widening spectrum of adverse effects caused by long-term use of proton pump inhibitors: a comprehensive review of literature. Life Med. 2024;1(2):100027. doi:10.1016/j.lmd.2024.100027. Open access: https://www.sciencedirect.com/science/article/pii/S3050474024000272
+15. Mir AA, Wani ZA, Bhat AR, Fahelelbom KM, Kumar A, Ahmed S. Widening spectrum of adverse effects caused by long-term use of proton pump inhibitors: a comprehensive review of literature. LabMed Discov. 2024;1(2):100027. doi:10.1016/j.lmd.2024.100027. Open access: https://www.sciencedirect.com/science/article/pii/S3050474024000272
 
 16. Bresalier RS, Sandler RS, Quan H, Bolognese JA, Oxenius B, Horgan K, et al. Cardiovascular events associated with rofecoxib in a colorectal adenoma chemoprevention trial. N Engl J Med. 2005;352:1092-1102. doi:10.1056/NEJMoa050493. https://www.nejm.org/doi/10.1056/NEJMoa050493
 
