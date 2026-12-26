@@ -33,7 +33,7 @@ Pharmacovigilance detects, assesses, understands and helps prevent medicine-rela
 | 17 | Critical appraisal and limitations | 0:55 |
 | 18 | Take-home messages | 0:45 |
 | 19 | References and questions | 0:30 |
-| | **Total** | **~18:50** |
+| | **Total** | **~17:00** |
 
 ## Scientific guardrails
 - An adverse event does not automatically establish causality.
