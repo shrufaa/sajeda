@@ -28,7 +28,7 @@
 
 ## Real-world medicine safety cases
 
-11. University of Cambridge. A history of thalidomide in India. Med Hist. 2023;67(3):228-246. doi:10.1017/mdh.2023.27. Open access: https://www.cambridge.org/core/journals/medical-history/article/history-of-thalidomide-in-india/39FF6D448F617BC3B1A4A31AD568F473
+11. Wimmelbücker L, Kar A. A history of thalidomide in India. Med Hist. 2023;67(3):228-246. doi:10.1017/mdh.2023.27. Open access: https://www.cambridge.org/core/journals/medical-history/article/history-of-thalidomide-in-india/39FF6D448F617BC3B1A4A31AD568F473
 
 12. Khurana A, Rabbani SA, El-Tanani M, Arora MK, Sharma S, Dubey H, et al. Safety profile of tirzepatide: a real-world pharmacovigilance analysis of EudraVigilance database. Clin Epidemiol Glob Health. 2024;30:101805. doi:10.1016/j.cegh.2024.101805. Open access: https://www.sciencedirect.com/science/article/pii/S2213398424003026
 
