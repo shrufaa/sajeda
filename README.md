@@ -12,13 +12,19 @@
 - Repository visibility: Public (GitHub Pages is published on the free public-repository setup)
 
 ## Main deliverables
-- `presentation/index.html`: 16-slide interactive presentation with Arabic speaker notes and navigation.
+- `presentation/index.html`: 19-slide interactive presentation with Arabic speaker notes and navigation.
 - `presentation/speaker-notes-ar.md`: Full Arabic speaking script and likely Q&A.
 - `research/outline.md`: Slide sequence, timing, central message and scientific guardrails.
 - `research/literature-review.md`: Curated literature matrix, key findings and interpretation cautions.
 - `research/evidence-log.md`: Claim-to-source verification log.
+- `research/reference-audit.md`: Bibliographic corrections and verification record.
 - `research/references.md`: Selected authoritative and peer-reviewed sources.
 - `skills/sajeda-academic-presentation/SKILL.md`: Reusable project workflow and scientific requirements.
+
+## Research update
+- Revised to 19 slides to include Libya-specific evidence, Librax safety, tirzepatide post-marketing analyses, and long-term PPI evidence.
+- Vancouver-style references and a claim-to-source audit are maintained under `research/`.
+- The previous version is preserved in branch `modification-1-archive-2026-12-26`.
 
 ## Core message
 Pharmacovigilance monitors and helps prevent medicine-related harm across development and real-world use. CADD can support earlier drug discovery and optimization, including computational exploration of activity and selected safety-related properties. They are complementary, and computational predictions must be experimentally and clinically validated.
