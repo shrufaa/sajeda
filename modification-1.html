@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071c2d">
+<title>Pharmacovigilance in Practice — Modification 1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+:root{--ink:#f4f8fb;--muted:#d1e0e8;--teal:#67e1d1;--gold:#f2c078;--panel:rgba(5,25,42,.78);--line:rgba(255,255,255,.19)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071c2d;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+.deck{position:relative;width:100vw;height:100dvh;min-height:420px;overflow:hidden;background:#071c2d}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:clamp(18px,3vw,54px);align-items:center;padding:clamp(24px,5vw,76px) clamp(22px,6vw,92px) 88px;opacity:0;visibility:hidden;transform:translateY(18px) scale(.99);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1),visibility .55s;isolation:isolate}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0) scale(1);z-index:2}
+.slide:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(3,17,31,.96) 0%,rgba(4,22,38,.88) 48%,rgba(4,22,38,.40) 100%),var(--photo);background-size:cover;background-position:center;animation:photoMove 24s ease-in-out infinite alternate;transform-origin:center}
+.slide:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 75% 20%,rgba(64,203,190,.16),transparent 28%),linear-gradient(135deg,transparent 45%,rgba(255,255,255,.035));pointer-events:none}
+@keyframes photoMove{0%{background-position:45% 50%;background-size:100%}100%{background-position:58% 44%;background-size:110%}}
+.content{max-width:780px;min-width:0}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid rgba(103,225,209,.42);border-radius:99px;background:rgba(8,70,76,.36);color:var(--teal);font-size:clamp(10px,1vw,13px);font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+h1,h2{font-family:Manrope,'DM Sans',sans-serif;letter-spacing:-.045em;line-height:1.04;margin:19px 0 22px;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,76px);max-width:850px}h2{font-size:clamp(29px,4vw,55px);max-width:850px}
+.lead{font-size:clamp(16px,1.65vw,22px);line-height:1.55;color:#e2edf3;max-width:780px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.card{min-width:0;padding:clamp(13px,1.4vw,20px);border:1px solid rgba(255,255,255,.2);border-radius:17px;background:rgba(241,248,250,.94);color:#17394b;box-shadow:0 12px 35px rgba(0,0,0,.16);font-size:clamp(13px,1.2vw,17px);line-height:1.4;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;backdrop-filter:blur(9px)}
+.card b{display:block;color:#087e83;font-size:1.06em;margin-bottom:5px}.card:hover,.card:focus-visible,.card.selected{transform:translateY(-5px) scale(1.015);box-shadow:0 18px 38px rgba(0,0,0,.28);background:#fff;outline:2px solid var(--teal);outline-offset:2px}
+.list{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}.list li{position:relative;padding:13px 16px 13px 43px;border:1px solid var(--line);border-radius:14px;background:rgba(5,26,43,.65);font-size:clamp(14px,1.35vw,19px);line-height:1.4;cursor:pointer;transition:.25s}.list li:before{content:"";position:absolute;left:17px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px rgba(103,225,209,.65)}.list li:hover,.list li.selected{background:rgba(24,89,96,.72);border-color:var(--teal);transform:translateX(5px)}
+.visual{position:relative;min-width:0;min-height:260px;height:min(58vh,540px);border:1px solid rgba(255,255,255,.24);border-radius:26px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35);background:rgba(4,22,37,.34)}
+.visual img{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.82) contrast(1.03);animation:imageDrift 18s ease-in-out infinite alternate;transform-origin:center}
+@keyframes imageDrift{0%{transform:scale(1.02) translate(-1%,0)}100%{transform:scale(1.13) translate(2%,-1.5%)}}
+.visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,20,34,.72),transparent 48%),linear-gradient(130deg,rgba(45,194,181,.12),transparent 50%);pointer-events:none}
+.visual-label{position:absolute;z-index:1;bottom:18px;left:18px;right:18px;font-size:clamp(12px,1vw,15px);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f5fbfc}
+.visual-label span{display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.55}}
+.title-slide{grid-template-columns:1fr .8fr}.title-slide .visual{height:min(62vh,560px)}
+.footer{position:absolute;left:clamp(22px,6vw,92px);right:clamp(22px,6vw,92px);bottom:23px;display:flex;align-items:center;gap:14px;z-index:5;color:#d5e4eb;font-size:12px}
+.progress{height:3px;flex:1;background:rgba(255,255,255,.2);border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--teal);transition:width .35s}
+.controls{position:absolute;right:clamp(22px,6vw,92px);bottom:42px;z-index:6;display:flex;gap:8px;align-items:center}
+button{font:600 13px 'DM Sans',sans-serif;color:#f4fbfc;background:rgba(7,37,55,.88);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:10px 14px;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+button:hover,button:focus-visible{background:#116b70;border-color:var(--teal);outline:none}button:disabled{opacity:.35;cursor:not-allowed}
+.counter{font-variant-numeric:tabular-nums;min-width:52px;text-align:center;color:#fff;font-weight:700}
+.paused *, .paused *:before,.paused *:after{animation-play-state:paused!important}
+.enter>*{animation:enter .68s both}.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(4){animation-delay:.24s}.enter>*:nth-child(5){animation-delay:.32s}.enter>*:nth-child(6){animation-delay:.4s}
+@keyframes enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.slide{grid-template-columns:1fr .78fr;gap:16px;padding:24px 22px 92px}.visual{height:48vh;min-height:210px}.cards{gap:8px}.card{padding:11px}.list{gap:8px}.list li{padding:10px 12px 10px 34px}.list li:before{left:13px;top:16px}.controls{bottom:40px}.footer{bottom:20px}}
+@media(max-width:620px){.slide,.title-slide{grid-template-columns:1fr;align-content:center;gap:14px;padding:18px 18px 104px}.visual{height:22vh;min-height:130px;max-height:190px;border-radius:17px}.title-slide .visual{height:25vh}.content{max-width:none}h1{font-size:clamp(30px,9vw,48px);margin:12px 0}h2{font-size:clamp(26px,7.3vw,38px);margin:10px 0 12px}.lead{font-size:14px}.cards{margin-top:12px;gap:7px}.card{font-size:12px;padding:10px}.list{margin-top:12px;gap:7px}.list li{font-size:12px;padding:9px 10px 9px 30px}.list li:before{width:7px;height:7px;left:12px;top:14px}.eyebrow{font-size:9px;padding:6px 10px}.visual-label{bottom:10px;left:12px}.controls{left:18px;right:18px;bottom:39px;justify-content:center}.footer{left:18px;right:18px;bottom:17px;font-size:10px}button{padding:8px 11px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-label="19-slide academic presentation">
+<section class="slide title-slide active" style="--photo:url('https://images.unsplash.com/photo-1656331797721-b593b8f00297?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">PHARMACY · ACADEMIC PRESENTATION</span><h1>Pharmacovigilance in Practice</h1><p class="lead">Real-World Examples and the Role of CADD in a Safer Future</p></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=1200&q=85" alt="Pharmaceutical research in a laboratory"><div class="visual-label"><span></span>Patient safety · Drug research</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">01 · STUDENT ONE</span><h2>Pharmacovigilance: the hidden shield</h2><p class="lead">The safety system that protects patients after a medicine reaches the market.</p><ul class="list"><li>Pharmacovigilance: a simple, engaging definition.</li><li>Why it matters to patients and the healthcare system.</li><li>How safety signals are detected and assessed.</li></ul></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=1200&q=85" alt="Healthcare professional discussing patient care"><div class="visual-label"><span></span>Safety beyond approval</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">02 · DEFINITION</span><h2>What is pharmacovigilance?</h2><p class="lead">The ongoing work of monitoring medicine safety after use in real patients.</p><div class="cards"><div class="card" tabindex="0"><b>Detect</b>Identify possible medicine-related problems.</div><div class="card" tabindex="0"><b>Assess</b>Evaluate reported safety information.</div><div class="card" tabindex="0"><b>Understand</b>Study the possible relationship with a medicine.</div><div class="card" tabindex="0"><b>Prevent</b>Help reduce harm and support safer use.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=85" alt="Medical research and patient monitoring"><div class="visual-label"><span></span>Continuous medicine monitoring</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">03 · WHY IT MATTERS</span><h2>Why is it important?</h2><div class="cards"><div class="card" tabindex="0"><b>For patients</b>Recognize potential risks and support safer treatment.</div><div class="card" tabindex="0"><b>For healthcare</b>Improve awareness of medicine-related problems.</div><div class="card" tabindex="0"><b>For the system</b>Support evidence-informed safety decisions.</div><div class="card" tabindex="0"><b>After marketing</b>Continue learning from real-world use.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=85" alt="Doctor caring for a patient"><div class="visual-label"><span></span>Patients · Professionals · Health system</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">04 · SAFETY SIGNALS</span><h2>How are safety signals detected?</h2><ul class="list"><li>Reports of suspected adverse effects.</li><li>Review of patterns and repeated reports.</li><li>Analysis of global medicine-safety databases.</li><li>Assessment of whether a signal needs further investigation.</li></ul></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1581093458791-9d42e3c5e8c1?auto=format&fit=crop&w=1200&q=85" alt="Scientist reviewing research data"><div class="visual-label"><span></span>Reports become signals for assessment</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">05 · REPORTING & DATABASES</span><h2>Reporting makes safety visible</h2><div class="cards"><div class="card" tabindex="0"><b>Reporting</b>Suspected adverse effects contribute to the safety picture.</div><div class="card" tabindex="0"><b>Global databases</b>Collect reports from different settings and countries.</div><div class="card" tabindex="0"><b>Signal detection</b>Patterns can highlight issues that need assessment.</div><div class="card" tabindex="0"><b>Follow-up</b>Safety information can guide further review.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1200&q=85" alt="Laboratory professional working with data"><div class="visual-label"><span></span>From reporting to review</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">06 · LOCAL CHALLENGES</span><h2>Libya and Arab countries</h2><ul class="list"><li>Challenges affecting adverse-effect reporting.</li><li>Need to strengthen awareness and reporting practices.</li><li>Importance of reliable safety information and databases.</li><li>Role of pharmacovigilance in identifying local patterns of medicine use.</li></ul></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85" alt="Healthcare team in a clinical setting"><div class="visual-label"><span></span>Local reporting · Shared safety goal</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">07 · HISTORICAL LESSON</span><h2>Thalidomide and Vioxx</h2><p class="lead">A brief historical look at why medicine safety must continue after marketing.</p><div class="cards"><div class="card" tabindex="0"><b>Thalidomide</b>A major historical example that changed awareness of medicine-related harm.</div><div class="card" tabindex="0"><b>Vioxx</b>A strong example of post-marketing safety concerns and regulatory action.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=85" alt="Medicine packaging and tablets"><div class="visual-label"><span></span>Historical lessons in drug safety</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">08 · STUDENT TWO</span><h2>Librax under the microscope</h2><p class="lead">Why does it remain widely used despite known risks?</p><div class="cards"><div class="card" tabindex="0"><b>Clidinium</b>One component of the combination.</div><div class="card" tabindex="0"><b>Chlordiazepoxide</b>The second component of the combination.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=85" alt="Medicine tablets and packaging"><div class="visual-label"><span></span>Clidinium + Chlordiazepoxide</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">09 · COMPOSITION & ACTION</span><h2>Two components · combined action</h2><ul class="list"><li>Librax contains Clidinium and Chlordiazepoxide.</li><li>The combination relates to the brain–gut axis.</li><li>Its components contribute to the medicine's overall effects.</li></ul></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1200&q=85" alt="Medical scientific visualization"><div class="visual-label"><span></span>Brain · Gut · Medicine</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">10 · SAFETY PROFILE</span><h2>Librax: the safety profile</h2><div class="cards"><div class="card" tabindex="0"><b>Dependence</b>Potential for dependence associated with its use.</div><div class="card" tabindex="0"><b>Anticholinergic burden</b>Clidinium contributes to anticholinergic effects.</div><div class="card" tabindex="0"><b>Memory</b>Potential effects on memory and cognition.</div><div class="card" tabindex="0"><b>Older adults</b>Particular attention to risks in older patients.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85" alt="Healthcare professional reviewing a patient case"><div class="visual-label"><span></span>Risk awareness across patient groups</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">11 · USE PATTERNS</span><h2>Misuse patterns and pharmacovigilance</h2><ul class="list"><li>Common patterns of inappropriate use locally.</li><li>Recognizing repeated or prolonged use.</li><li>Identifying suspected medicine-related problems through reporting.</li><li>Using pharmacovigilance to detect and address unsafe patterns.</li></ul></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=85" alt="Patient consultation with healthcare professional"><div class="visual-label"><span></span>Recognize · Report · Review</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1581093458791-9d42e3c5e8c1?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">12 · STUDENT THREE</span><h2>Lessons from real-world pharmacovigilance</h2><p class="lead">Mounjaro (Tirzepatide), Omeprazole, and selected medicine-safety examples.</p><ul class="list"><li>What post-marketing monitoring revealed about Tirzepatide.</li><li>Omeprazole and an additional medicine example.</li></ul></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1200&q=85" alt="Researcher reviewing scientific data"><div class="visual-label"><span></span>Evidence from real-world use</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">13 · MOUNJARO</span><h2>Tirzepatide: post-marketing monitoring</h2><p class="lead">Mounjaro (Tirzepatide): what did pharmacovigilance reveal after marketing?</p><div class="cards"><div class="card" tabindex="0"><b>Real-world reports</b>Safety information collected after the medicine entered use.</div><div class="card" tabindex="0"><b>Safety review</b>Reports are assessed to understand possible medicine-related concerns.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85" alt="Clinician reviewing treatment information"><div class="visual-label"><span></span>Tirzepatide · Post-marketing safety</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">14 · OMEPRAZOLE</span><h2>Omeprazole under safety review</h2><p class="lead">Omeprazole as a real-world example in the discussion of medicine safety.</p><ul class="list"><li>Review of the safety profile of Omeprazole.</li><li>Consideration of information identified after marketing.</li></ul></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=85" alt="Pharmaceutical tablets"><div class="visual-label"><span></span>Omeprazole · Safety profile</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">15 · ADDITIONAL EXAMPLES</span><h2>Vioxx · Fluoroquinolones · Cisapride</h2><div class="cards"><div class="card" tabindex="0"><b>Vioxx</b>A medicine associated with major post-marketing safety concerns.</div><div class="card" tabindex="0"><b>Fluoroquinolones</b>An example of medicine safety warnings and risk review.</div><div class="card" tabindex="0"><b>Cisapride</b>An additional example of safety concerns and regulatory action.</div><div class="card" tabindex="0"><b>What happened?</b>Each example illustrates why safety monitoring continues after marketing.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=1200&q=85" alt="Medicine packaging in a pharmacy setting"><div class="visual-label"><span></span>Real-world examples · Safety lessons</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">16 · CADD</span><h2>Computer-Aided Drug Design</h2><p class="lead">CADD: how can computer-based drug design help predict adverse effects earlier?</p><div class="cards"><div class="card" tabindex="0"><b>Early prediction</b>Support anticipating possible safety concerns.</div><div class="card" tabindex="0"><b>Drug design</b>Use computational approaches during the design process.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=1200&q=85" alt="Scientific laboratory research"><div class="visual-label"><span></span>Computational design · Drug safety</div></div>
+</section>
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1581093458791-9d42e3c5e8c1?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">17 · CADD & SAFETY</span><h2>How can CADD reduce surprises?</h2><ul class="list"><li>Help predict possible adverse effects earlier.</li><li>Support evaluation during drug design.</li><li>Contribute to reducing unexpected safety problems after marketing.</li></ul></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1200&q=85" alt="Research scientist working with computer data"><div class="visual-label"><span></span>Earlier insight · Safer future</div></div>
+</section>
+
+<section class="slide" style="--photo:url('https://images.unsplash.com/photo-1656331797721-b593b8f00297?auto=format&fit=crop&w=1800&q=85')">
+<div class="content enter"><span class="eyebrow">18 · CONCLUSION</span><h2>A safer future begins with continuous learning</h2><p class="lead">Pharmacovigilance in practice: real-world examples and the role of CADD in a safer future.</p><div class="cards"><div class="card" tabindex="0"><b>Observe</b>Learn from medicine use after marketing.</div><div class="card" tabindex="0"><b>Understand</b>Review safety information and examples.</div><div class="card" tabindex="0"><b>Anticipate</b>Use CADD to help predict potential risks earlier.</div><div class="card" tabindex="0"><b>Protect</b>Keep patient safety at the centre.</div></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1200&q=85" alt="Healthcare team supporting patient safety"><div class="visual-label"><span></span>Thank you</div></div>
+</section>
+<div class="controls">
+<button id="prev" aria-label="Previous slide">← Back</button><span class="counter" id="counter">01 / 19</span><button id="next" aria-label="Next slide">Next →</button><button id="pause" aria-pressed="false">Ⅱ Pause motion</button><button id="full">⛶ Fullscreen</button>
+</div>
+<div class="footer"><span>PHARMACOVIGILANCE IN PRACTICE</span><div class="progress"><span id="bar"></span></div><span>SAJEDA · MODIFICATION 1</span></div>
+</main>
+<script>
+(()=>{const slides=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),counter=document.getElementById('counter'),bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next'),pause=document.getElementById('pause');let index=0,paused=false;
+function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===index);if(i===index){const c=s.querySelector('.content');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter')}});counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1}
+function togglePause(){paused=!paused;deck.classList.toggle('paused',paused);pause.textContent=paused?'▶ Resume motion':'Ⅱ Pause motion';pause.setAttribute('aria-pressed',String(paused))}
+prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));pause.addEventListener('click',togglePause);
+document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)deck.requestFullscreen?.();else document.exitFullscreen?.()});
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}if(e.key.toLowerCase()==='p')togglePause()});
+document.querySelectorAll('.card,.list li').forEach(el=>{el.addEventListener('click',()=>el.classList.toggle('selected'));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.classList.toggle('selected')}})});
+let touchX=0;deck.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)show(index+(dx<0?1:-1))},{passive:true});show(0);
+})();
+</script>
+</body></html>
