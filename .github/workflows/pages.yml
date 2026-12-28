@@ -9,6 +9,7 @@ on:
       - 'presentation-v2/**'
       - 'presentation-v3/**'
       - 'index.html'
+      - 'modification-1.html'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -38,7 +39,9 @@ jobs:
         run: |
           mkdir -p _site/presentation _site/presentation-v1 _site/presentation-v2 _site/presentation-v3
           cp index.html _site/index.html
+          cp modification-1.html _site/modification-1.html
           cp presentation/index.html _site/presentation/index.html
+          cp presentation/modification-1.html _site/presentation/modification-1.html
           cp -r presentation-v1/. _site/presentation-v1/
           cp -r presentation-v2/. _site/presentation-v2/
           cp -r presentation-v3/. _site/presentation-v3/
