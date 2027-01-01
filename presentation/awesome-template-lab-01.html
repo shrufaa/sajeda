@@ -14,7 +14,8 @@
 <style>
 .tpl-presenter-mode-reveal .slide{padding:clamp(22px,5vw,72px) clamp(18px,6vw,96px);overflow-y:auto}
 .tpl-presenter-mode-reveal .h1,.tpl-presenter-mode-reveal .h2{max-width:100%;text-wrap:balance}
-.tpl-presenter-mode-reveal .grid.g3,.tpl-presenter-mode-reveal .grid.g2{align-items:stretch}
+.tpl-presenter-mode-reveal .grid.g3,.tpl-presenter-mode-reveal .grid.g2,.tpl-presenter-mode-reveal .grid.g4{align-items:stretch}
+.tpl-presenter-mode-reveal .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tpl-presenter-mode-reveal .card{min-width:0}
 .tpl-presenter-mode-reveal .fx-stage{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-width:0}
 .tpl-presenter-mode-reveal .refs{max-height:48vh;overflow:auto;font-size:clamp(11px,1.2vw,15px);line-height:1.45}
@@ -23,7 +24,7 @@
 .tpl-presenter-mode-reveal .slide .notes{display:none}
 @media(max-width:700px){
  .tpl-presenter-mode-reveal .slide{padding:24px 18px 42px}
- .tpl-presenter-mode-reveal .grid.g3,.tpl-presenter-mode-reveal .grid.g2{grid-template-columns:1fr}
+ .tpl-presenter-mode-reveal .grid.g3,.tpl-presenter-mode-reveal .grid.g2,.tpl-presenter-mode-reveal .grid.g4{grid-template-columns:1fr}
  .tpl-presenter-mode-reveal .agenda-row{grid-template-columns:34px 1fr;gap:9px;padding:11px 12px}
  .tpl-presenter-mode-reveal .agenda-row .d{grid-column:2}
  .tpl-presenter-mode-reveal .h1{font-size:clamp(38px,11vw,58px)}
