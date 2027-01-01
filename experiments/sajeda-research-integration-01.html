@@ -105,6 +105,13 @@ html,body{background:#071827}
 @keyframes chipRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.reveal .slides section:nth-child(9) .viz .line,.reveal .slides section:nth-child(9) .viz .node-accent,.reveal .slides section:nth-child(13) .viz rect,.reveal .slides section:nth-child(11) .data-chip{animation:none!important}}
 
+
+.sj-popover{position:fixed;z-index:903;width:min(300px,calc(100vw - 24px));padding:20px 18px 17px;border-radius:16px;background:#f5fafb;color:#17394c;box-shadow:0 18px 58px #0006;border:1px solid #c5e2e4;opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transition:opacity .18s,transform .18s,visibility .18s;font:15px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+.sj-popover.open{opacity:1;visibility:visible;transform:none}.sj-popover h3{font-size:17px!important;line-height:1.25!important;color:#17394c;margin:0 28px 9px 0}.sj-popover p:not(.sj-popup-kicker){font-size:14px!important;line-height:1.5!important;color:#294b5b;margin:0}
+.sj-pop-close{position:absolute;right:10px;top:9px;width:30px;height:30px;border:0;border-radius:50%;background:#e1edef;color:#17394c;font-size:20px;cursor:pointer}
+@media(max-width:560px){.sj-popover{width:calc(100vw - 24px);left:12px!important;top:auto!important;bottom:62px;padding:18px 16px}.sj-popover h3{font-size:16px!important}.sj-popover p:not(.sj-popup-kicker){font-size:13px!important}}
+@media(prefers-reduced-motion:reduce){.sj-popover{transition:none!important}}
+
 </style>
 </head>
 <body><div class="reveal"><div class="slides">
@@ -337,12 +344,18 @@ function buildSajedaPopups(){
  const side=document.createElement("aside");side.className="sj-side";side.setAttribute("aria-hidden","true");
  const overlay=document.createElement("div");overlay.className="sj-overlay";overlay.setAttribute("aria-hidden","true");
  overlay.innerHTML='<section class="sj-modal" role="dialog" aria-modal="true" aria-labelledby="sj-modal-title"><button class="sj-close" type="button" aria-label="Close dialog">×</button><p class="sj-modal-tag">EVIDENCE CHECK</p><h2 id="sj-modal-title"></h2><p id="sj-modal-copy"></p></section>';
- document.body.append(scrim,side,overlay);const mt=overlay.querySelector("#sj-modal-title"),mc=overlay.querySelector("#sj-modal-copy");let lastFocus=null;
- function closeAll(){scrim.classList.remove("open");side.classList.remove("open");overlay.classList.remove("open");side.setAttribute("aria-hidden","true");overlay.setAttribute("aria-hidden","true");if(lastFocus)lastFocus.focus();}
+ document.body.append(scrim,side,overlay);
+ const pop=document.createElement("div");pop.className="sj-popover";pop.setAttribute("role","dialog");pop.setAttribute("aria-hidden","true");
+ pop.innerHTML='<button class="sj-pop-close" type="button" aria-label="Close quick definition">×</button><p class="sj-popup-kicker">QUICK DEFINITION</p><h3 class="sj-pop-title"></h3><p class="sj-pop-copy"></p>';document.body.append(pop);
+ const mt=overlay.querySelector("#sj-modal-title"),mc=overlay.querySelector("#sj-modal-copy");let lastFocus=null,popTrigger=null;
+ function closeAll(){scrim.classList.remove("open");side.classList.remove("open");overlay.classList.remove("open");pop.classList.remove("open");side.setAttribute("aria-hidden","true");overlay.setAttribute("aria-hidden","true");pop.setAttribute("aria-hidden","true");if(lastFocus)lastFocus.focus();}
  function detail(item,trigger){lastFocus=trigger;side.replaceChildren();const c=document.createElement("button");c.className="sj-close";c.type="button";c.setAttribute("aria-label","Close details");c.textContent="×";c.onclick=closeAll;const k=document.createElement("p");k.className="sj-popup-kicker";k.textContent="TOPIC EXPLAINER";const t=document.createElement("h2");t.textContent=item[0];const p=document.createElement("p");p.textContent=item[1];side.append(c,k,t,p);scrim.classList.add("open");side.classList.add("open");side.setAttribute("aria-hidden","false");c.focus();}
  function evidence(item,trigger){lastFocus=trigger;mt.textContent=item[0];mc.textContent=item[2];overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");overlay.querySelector(".sj-close").focus();}
- document.querySelectorAll(".reveal .slides section").forEach((slide,i)=>{const item=sajedaDetails[i];if(!item)return;const box=document.createElement("div");box.className="sj-actions";const a=document.createElement("button");a.className="sj-action";a.type="button";a.textContent="Explore topic";a.onclick=()=>detail(item,a);const b=document.createElement("button");b.className="sj-action";b.type="button";b.textContent="Evidence note";b.onclick=()=>evidence(item,b);box.append(a,b);slide.append(box);});
- scrim.onclick=closeAll;overlay.addEventListener("click",e=>{if(e.target===overlay)closeAll();});overlay.querySelector(".sj-close").onclick=closeAll;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();});
+ function quick(trigger){lastFocus=trigger;popTrigger=trigger;const rect=trigger.getBoundingClientRect();pop.style.left=Math.max(12,Math.min(window.innerWidth-312,rect.left))+"px";pop.style.top=Math.max(12,Math.min(window.innerHeight-230,rect.top-170))+"px";pop.querySelector(".sj-pop-title").textContent="Adverse event (AE) vs adverse drug reaction (ADR)";pop.querySelector(".sj-pop-copy").textContent="An adverse event is an unfavorable occurrence after medicine exposure; causality may be unknown. An adverse drug reaction involves at least a reasonably possible causal relationship. A report alone does not prove causation.";pop.classList.add("open");pop.setAttribute("aria-hidden","false");pop.querySelector(".sj-pop-close").focus();}
+ document.querySelectorAll(".reveal .slides section").forEach((slide,i)=>{const item=sajedaDetails[i];if(!item)return;const box=document.createElement("div");box.className="sj-actions";const a=document.createElement("button");a.className="sj-action";a.type="button";a.textContent="Explore topic";a.onclick=()=>detail(item,a);const b=document.createElement("button");b.className="sj-action";b.type="button";b.textContent="Evidence note";b.onclick=()=>evidence(item,b);box.append(a,b);if(i===4){const q=document.createElement("button");q.className="sj-action";q.type="button";q.textContent="AE vs ADR";q.onclick=()=>quick(q);box.append(q);}slide.append(box);});
+ scrim.onclick=closeAll;overlay.addEventListener("click",e=>{if(e.target===overlay)closeAll();});overlay.querySelector(".sj-close").onclick=closeAll;pop.querySelector(".sj-pop-close").onclick=closeAll;
+ document.addEventListener("click",e=>{if(pop.classList.contains("open")&&!pop.contains(e.target)&&e.target!==popTrigger)closeAll();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();});
 }
 Reveal.initialize({hash:true,slideNumber:"c/t",controls:true,progress:true,center:true,transition:"convex",backgroundTransition:"fade",width:1280,height:720,margin:.035,minScale:.35,maxScale:1.45,plugins:[RevealNotes]}).then(buildSajedaPopups);
 </script></body></html>
