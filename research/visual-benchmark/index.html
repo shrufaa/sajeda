@@ -17,6 +17,17 @@ main{max-width:1180px;margin:auto;padding:26px clamp(14px,4vw,48px) 70px}.intro{
 .controls{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 18px}
 button{background:#17394a;color:var(--ink);border:1px solid #4c7787;border-radius:99px;padding:9px 15px;font:inherit;font-size:13px;cursor:pointer}button:hover,button:focus-visible{background:#225366;outline:2px solid var(--cyan);outline-offset:2px}
 #researcher{width:min(700px,94%);height:300px}
+.human-stage{min-height:360px;padding:18px}
+.human-photo-wrap{position:relative;width:min(900px,100%);height:330px;overflow:hidden;border-radius:18px;border:1px solid #4c778766;box-shadow:0 18px 55px #0008;isolation:isolate}
+#human-photo{width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%;transform:scale(1.025);filter:saturate(.92) contrast(1.03);will-change:transform}
+.photo-shade{position:absolute;inset:0;background:linear-gradient(90deg,#061722cc 0%,#06172240 48%,transparent 78%),linear-gradient(0deg,#061722bb,transparent 48%);pointer-events:none}
+.human-label{position:absolute;left:clamp(16px,4vw,34px);bottom:24px;display:flex;flex-direction:column;gap:8px;color:#f2fbfc;text-shadow:0 2px 12px #000}
+.human-label span:nth-child(2){font-size:11px;letter-spacing:.18em;color:#8df0e8;font-weight:700}
+.human-label strong{font-size:clamp(16px,2.6vw,25px);font-weight:600}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#65e4df;box-shadow:0 0 0 5px #65e4df33}
+.floating-orb{position:absolute;width:13px;height:13px;border:1px solid #9cf5ef;border-radius:50%;background:#65e4df55;box-shadow:0 0 20px #65e4df88;pointer-events:none}
+.orb-one{right:18%;top:22%}.orb-two{right:34%;top:58%;width:8px;height:8px}
+@media(max-width:600px){.human-stage{min-height:250px;padding:10px}.human-photo-wrap{height:250px}.human-label{bottom:15px}}
 .float{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}
 #chart{width:min(780px,95%);height:auto}.signal{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.8s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
 #three-stage{width:100%;height:340px;position:relative}#three-stage canvas{display:block;width:100%;height:100%}.hint{position:absolute;bottom:12px;left:16px;color:#8fb0bb;font-size:11px}
@@ -31,29 +42,20 @@ footer{color:#7895a2;font-size:12px;text-align:center;padding:20px}
 <main>
 <p class="intro">Four focused scenes test distinct visual approaches. This is an isolated experiment: the published presentation has not been changed.</p>
 <section class="lab" id="lab-human"><div class="labhead"><h2>01 — Human research scene</h2><span>SVG + GSAP MOTION</span></div>
-<div class="stage">
-<svg id="researcher" viewBox="0 0 760 330" role="img" aria-label="Illustrated researcher working with laboratory glassware">
-<defs><linearGradient id="coat" x2="1" y2="1"><stop stop-color="#e7f5f3"/><stop offset="1" stop-color="#83b7bd"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#8de5e1" stop-opacity=".2"/><stop offset="1" stop-color="#42bdbb" stop-opacity=".65"/></linearGradient></defs>
-<g opacity=".25" stroke="#5d9aa8" fill="none"><path d="M25 275H735M70 50V275M690 50V275"/><circle cx="380" cy="150" r="125"/></g>
-<g id="lab-equipment"><path d="M95 195h135v75H95z" fill="#183c4c" stroke="#68a9b3"/><path d="M120 195v-44h35v44M176 195v-60h24v60" fill="none" stroke="#83cdd0" stroke-width="5"/><path d="M120 170h35v25h-35z" fill="url(#glass)"/><path d="M176 164h24v31h-24z" fill="#4fc8c4" opacity=".55"/><path d="M550 270v-95q0-12 12-12h26q12 0 12 12v95" fill="url(#glass)" stroke="#80d6d3" stroke-width="3"/><path d="M552 222h46" stroke="#ffc978" stroke-width="3"/></g>
-<g id="person">
-<circle cx="390" cy="75" r="36" fill="#b8795f"/><path d="M355 72q3-49 44-39 26 6 29 37-22-12-42-14-13 15-31 16" fill="#18313c"/>
-<path d="M355 115q35-23 70 0l42 119-54 28-91-27z" fill="url(#coat)" stroke="#d6eeee" stroke-width="2"/>
-<path d="M355 125q-38 12-66 54l-34 28 13 17 49-24 54-44M425 126q31 10 49 42l-21 24-44-31" fill="none" stroke="#b8795f" stroke-width="18" stroke-linecap="round" id="arms"/>
-<path d="M373 262l-4 28h-28l9-39M417 260l10 30h-28l-11-31" fill="#243f4d"/>
-<path d="M360 124l30 56 29-56" fill="none" stroke="#6b9ca5" stroke-width="3"/>
-<g id="pipette"><path d="M468 163l42-46" stroke="#ffc978" stroke-width="8" stroke-linecap="round"/><path d="M505 121l14-15" stroke="#f2f7ef" stroke-width="5"/><circle cx="522" cy="101" r="4" fill="#65e4df"/></g>
-</g>
-<g fill="#65e4df"><circle class="float" cx="280" cy="85" r="5"/><circle class="float" cx="610" cy="100" r="4"/><circle class="float" cx="650" cy="220" r="6"/></g>
-<text x="380" y="316" fill="#9bbbc4" font-size="12" text-anchor="middle">RESEARCHER · OBSERVATION · EVIDENCE</text>
-</svg></div><div class="caption">A purpose-built vector character and laboratory props create a lightweight human research moment without relying on large video files.</div><div class="controls"><button id="replay-human">Replay researcher motion</button></div></section>
+<div class="stage human-stage">
+<div class="human-photo-wrap" id="human-photo-wrap">
+<img id="human-photo" src="https://images.unsplash.com/photo-1646956140982-e095cb9e7b93?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1600" alt="Real researcher wearing a lab coat working carefully with a pipette in a modern laboratory" loading="eager" decoding="async">
+<div class="photo-shade"></div>
+<div class="human-label"><span class="live-dot"></span><span>LABORATORY RESEARCH</span><strong>Observation · Testing · Evidence</strong></div>
+<div class="floating-orb orb-one"></div><div class="floating-orb orb-two"></div>
+</div></div><div class="caption">A real photographic research scene replaces the artificial vector character. Subtle camera movement and restrained scientific overlays keep the human subject natural and professional.</div><div class="controls"><button id="replay-human">Replay scene motion</button></div></section>
 <section class="lab" id="lab-molecule"><div class="labhead"><h2>02 — Molecular space</h2><span>THREE.JS · WEBGL</span></div><div class="stage"><div id="three-stage"><div class="hint">Interactive molecular-inspired particle model · drag to rotate</div></div></div><div class="caption">A 3D molecular-inspired structure tests depth, lighting and interaction. It is illustrative, not a chemically accurate molecular model.</div><div class="controls"><button id="start-three">Load 3D scene</button><button id="pause-three">Pause / resume</button></div></section>
 <section class="lab" id="lab-signal"><div class="labhead"><h2>03 — Pharmacovigilance signal</h2><span>SVG DATA STORY</span></div><div class="stage"><svg id="chart" viewBox="0 0 760 300" role="img" aria-label="Illustrative adverse event reporting trend chart"><g stroke="#345465" stroke-width="1"><path d="M65 35V245H710M65 85H710M65 135H710M65 185H710"/></g><g fill="#9bb3bd" font-size="12"><text x="28" y="39">100</text><text x="35" y="89">75</text><text x="35" y="139">50</text><text x="35" y="189">25</text><text x="68" y="270">Jan</text><text x="220" y="270">Mar</text><text x="370" y="270">May</text><text x="520" y="270">Jul</text><text x="680" y="270">Sep</text></g><path class="signal" d="M70 210 C120 205 130 185 170 192 S235 170 270 182 S330 148 370 158 S430 120 470 140 S530 94 570 110 S630 62 700 75" fill="none" stroke="#65e4df" stroke-width="5" stroke-linecap="round"/><path d="M70 210 C120 205 130 185 170 192 S235 170 270 182 S330 148 370 158 S430 120 470 140 S530 94 570 110 S630 62 700 75V245H70Z" fill="#65e4df" opacity=".08"/><circle cx="700" cy="75" r="7" fill="#ffc978"/><text x="700" y="52" fill="#ffc978" font-size="13" text-anchor="end">Signal review</text></svg></div><div class="caption">An animated trend can help explain signal detection and review. Values are deliberately illustrative and must never be presented as real safety data.</div></section>
 <section class="lab" id="lab-cadd"><div class="labhead"><h2>04 — CADD workflow</h2><span>GSAP · SEQUENCED MOTION</span></div><div class="stage"><svg id="workflow" viewBox="0 0 760 260" width="95%" role="img" aria-label="Computer aided drug design workflow"><g fill="#15394a" stroke="#65e4df" stroke-width="2"><rect x="25" y="88" width="145" height="82" rx="15"/><rect x="215" y="88" width="145" height="82" rx="15"/><rect x="405" y="88" width="145" height="82" rx="15"/><rect x="595" y="88" width="140" height="82" rx="15"/></g><g fill="#eaf4f6" font-size="16" text-anchor="middle"><text x="97" y="122">Target</text><text x="97" y="145" font-size="12">selection</text><text x="287" y="122">Virtual</text><text x="287" y="145" font-size="12">screening</text><text x="477" y="122">Molecular</text><text x="477" y="145" font-size="12">docking</text><text x="665" y="122">Lead</text><text x="665" y="145" font-size="12">optimization</text></g><g id="flow-dots" fill="#ffc978"><circle cx="190" cy="129" r="6"/><circle cx="380" cy="129" r="6"/><circle cx="570" cy="129" r="6"/></g><g stroke="#65e4df" stroke-width="2" fill="none"><path d="M170 129h38m-8-7 8 7-8 7M360 129h38m-8-7 8 7-8 7M550 129h38m-8-7 8 7-8 7"/></g></svg></div><div class="caption">A clean sequential visual explains how computational methods can support, not replace, experimental validation.</div><div class="controls"><button id="replay-flow">Replay workflow</button></div></section>
 </main><footer>Prototype only · External CDN assets require an internet connection · Reduced-motion preference supported</footer>
 <script>
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function animateHuman(){if(!window.gsap||reduced)return;gsap.killTweensOf('#person,#pipette,.float');gsap.fromTo('#person',{y:8,opacity:.5},{y:0,opacity:1,duration:1.1,ease:'power2.out'});gsap.to('#pipette',{rotation:9,transformOrigin:'left center',yoyo:true,repeat:3,duration:.55,ease:'sine.inOut'});gsap.to('.float',{y:-18,stagger:.25,yoyo:true,repeat:3,duration:1.1,ease:'sine.inOut'});}
+function animateHuman(){if(!window.gsap||reduced)return;gsap.killTweensOf('#human-photo,.floating-orb');gsap.fromTo('#human-photo',{scale:1.08,xPercent:-1.2},{scale:1.025,xPercent:0,duration:2.2,ease:'power2.out'});gsap.to('.orb-one',{y:-16,x:8,yoyo:true,repeat:2,duration:1.1,ease:'sine.inOut'});gsap.to('.orb-two',{y:13,x:-7,yoyo:true,repeat:2,duration:1.35,ease:'sine.inOut'});}
 function animateFlow(){if(!window.gsap||reduced)return;gsap.fromTo('#workflow rect',{scale:.92,transformOrigin:'center center',opacity:.45},{scale:1,opacity:1,stagger:.35,duration:.7,ease:'back.out(1.7)'});gsap.fromTo('#flow-dots circle',{scale:.5,opacity:.3},{scale:1.7,opacity:1,stagger:.45,duration:.45,yoyo:true,repeat:1});}
 document.getElementById('replay-human').onclick=animateHuman;document.getElementById('replay-flow').onclick=animateFlow;
 window.addEventListener('load',()=>{animateHuman();animateFlow()});
