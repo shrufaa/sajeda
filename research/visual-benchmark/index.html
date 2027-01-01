@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071521">
+<title>Sajeda | Visual Benchmark 01</title>
+<style>
+:root{color-scheme:dark;--bg:#071521;--panel:#102536;--cyan:#65e4df;--gold:#ffc978;--ink:#eaf4f6;--muted:#9bb3bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#15384a 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px clamp(18px,5vw,70px) 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #294353}
+.brand{letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--cyan)}h1{font-size:clamp(28px,5vw,54px);line-height:1.05;margin:12px 0}header p{color:var(--muted);max-width:650px;margin:0}.tag{border:1px solid #416171;border-radius:99px;padding:7px 12px;color:var(--cyan);font-size:12px;white-space:nowrap}
+main{max-width:1180px;margin:auto;padding:26px clamp(14px,4vw,48px) 70px}.intro{margin:0 0 24px;color:var(--muted)}
+.lab{background:linear-gradient(140deg,#102737,#0a1c2a);border:1px solid #294555;border-radius:22px;margin:20px 0;overflow:hidden;box-shadow:0 16px 50px #0003}
+.labhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid #294555}.labhead h2{font-size:18px;margin:0}.labhead span{font-size:11px;letter-spacing:.13em;color:var(--cyan)}
+.stage{position:relative;min-height:310px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#173b4c,#081925 70%);display:grid;place-items:center}
+.caption{padding:14px 20px 18px;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 18px}
+button{background:#17394a;color:var(--ink);border:1px solid #4c7787;border-radius:99px;padding:9px 15px;font:inherit;font-size:13px;cursor:pointer}button:hover,button:focus-visible{background:#225366;outline:2px solid var(--cyan);outline-offset:2px}
+#researcher{width:min(700px,94%);height:300px}
+.float{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}
+#chart{width:min(780px,95%);height:auto}.signal{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.8s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+#three-stage{width:100%;height:340px;position:relative}#three-stage canvas{display:block;width:100%;height:100%}.hint{position:absolute;bottom:12px;left:16px;color:#8fb0bb;font-size:11px}
+footer{color:#7895a2;font-size:12px;text-align:center;padding:20px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.stage{min-height:260px}#researcher{height:260px}#three-stage{height:270px}.labhead{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" defer></script>
+</head>
+<body>
+<header><div><div class="brand">SAJEDA · VISUAL RESEARCH LAB</div><h1>Science in motion.</h1><p>A practical visual benchmark for pharmacovigilance, laboratory research and computer-aided drug design.</p></div><div class="tag">PHASE 01 · PROTOTYPE</div></header>
+<main>
+<p class="intro">Four focused scenes test distinct visual approaches. This is an isolated experiment: the published presentation has not been changed.</p>
+<section class="lab" id="lab-human"><div class="labhead"><h2>01 — Human research scene</h2><span>SVG + GSAP MOTION</span></div>
+<div class="stage">
+<svg id="researcher" viewBox="0 0 760 330" role="img" aria-label="Illustrated researcher working with laboratory glassware">
+<defs><linearGradient id="coat" x2="1" y2="1"><stop stop-color="#e7f5f3"/><stop offset="1" stop-color="#83b7bd"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#8de5e1" stop-opacity=".2"/><stop offset="1" stop-color="#42bdbb" stop-opacity=".65"/></linearGradient></defs>
+<g opacity=".25" stroke="#5d9aa8" fill="none"><path d="M25 275H735M70 50V275M690 50V275"/><circle cx="380" cy="150" r="125"/></g>
+<g id="lab-equipment"><path d="M95 195h135v75H95z" fill="#183c4c" stroke="#68a9b3"/><path d="M120 195v-44h35v44M176 195v-60h24v60" fill="none" stroke="#83cdd0" stroke-width="5"/><path d="M120 170h35v25h-35z" fill="url(#glass)"/><path d="M176 164h24v31h-24z" fill="#4fc8c4" opacity=".55"/><path d="M550 270v-95q0-12 12-12h26q12 0 12 12v95" fill="url(#glass)" stroke="#80d6d3" stroke-width="3"/><path d="M552 222h46" stroke="#ffc978" stroke-width="3"/></g>
+<g id="person">
+<circle cx="390" cy="75" r="36" fill="#b8795f"/><path d="M355 72q3-49 44-39 26 6 29 37-22-12-42-14-13 15-31 16" fill="#18313c"/>
+<path d="M355 115q35-23 70 0l42 119-54 28-91-27z" fill="url(#coat)" stroke="#d6eeee" stroke-width="2"/>
+<path d="M355 125q-38 12-66 54l-34 28 13 17 49-24 54-44M425 126q31 10 49 42l-21 24-44-31" fill="none" stroke="#b8795f" stroke-width="18" stroke-linecap="round" id="arms"/>
+<path d="M373 262l-4 28h-28l9-39M417 260l10 30h-28l-11-31" fill="#243f4d"/>
+<path d="M360 124l30 56 29-56" fill="none" stroke="#6b9ca5" stroke-width="3"/>
+<g id="pipette"><path d="M468 163l42-46" stroke="#ffc978" stroke-width="8" stroke-linecap="round"/><path d="M505 121l14-15" stroke="#f2f7ef" stroke-width="5"/><circle cx="522" cy="101" r="4" fill="#65e4df"/></g>
+</g>
+<g fill="#65e4df"><circle class="float" cx="280" cy="85" r="5"/><circle class="float" cx="610" cy="100" r="4"/><circle class="float" cx="650" cy="220" r="6"/></g>
+<text x="380" y="316" fill="#9bbbc4" font-size="12" text-anchor="middle">RESEARCHER · OBSERVATION · EVIDENCE</text>
+</svg></div><div class="caption">A purpose-built vector character and laboratory props create a lightweight human research moment without relying on large video files.</div><div class="controls"><button id="replay-human">Replay researcher motion</button></div></section>
+<section class="lab" id="lab-molecule"><div class="labhead"><h2>02 — Molecular space</h2><span>THREE.JS · WEBGL</span></div><div class="stage"><div id="three-stage"><div class="hint">Interactive molecular-inspired particle model · drag to rotate</div></div></div><div class="caption">A 3D molecular-inspired structure tests depth, lighting and interaction. It is illustrative, not a chemically accurate molecular model.</div><div class="controls"><button id="start-three">Load 3D scene</button><button id="pause-three">Pause / resume</button></div></section>
+<section class="lab" id="lab-signal"><div class="labhead"><h2>03 — Pharmacovigilance signal</h2><span>SVG DATA STORY</span></div><div class="stage"><svg id="chart" viewBox="0 0 760 300" role="img" aria-label="Illustrative adverse event reporting trend chart"><g stroke="#345465" stroke-width="1"><path d="M65 35V245H710M65 85H710M65 135H710M65 185H710"/></g><g fill="#9bb3bd" font-size="12"><text x="28" y="39">100</text><text x="35" y="89">75</text><text x="35" y="139">50</text><text x="35" y="189">25</text><text x="68" y="270">Jan</text><text x="220" y="270">Mar</text><text x="370" y="270">May</text><text x="520" y="270">Jul</text><text x="680" y="270">Sep</text></g><path class="signal" d="M70 210 C120 205 130 185 170 192 S235 170 270 182 S330 148 370 158 S430 120 470 140 S530 94 570 110 S630 62 700 75" fill="none" stroke="#65e4df" stroke-width="5" stroke-linecap="round"/><path d="M70 210 C120 205 130 185 170 192 S235 170 270 182 S330 148 370 158 S430 120 470 140 S530 94 570 110 S630 62 700 75V245H70Z" fill="#65e4df" opacity=".08"/><circle cx="700" cy="75" r="7" fill="#ffc978"/><text x="700" y="52" fill="#ffc978" font-size="13" text-anchor="end">Signal review</text></svg></div><div class="caption">An animated trend can help explain signal detection and review. Values are deliberately illustrative and must never be presented as real safety data.</div></section>
+<section class="lab" id="lab-cadd"><div class="labhead"><h2>04 — CADD workflow</h2><span>GSAP · SEQUENCED MOTION</span></div><div class="stage"><svg id="workflow" viewBox="0 0 760 260" width="95%" role="img" aria-label="Computer aided drug design workflow"><g fill="#15394a" stroke="#65e4df" stroke-width="2"><rect x="25" y="88" width="145" height="82" rx="15"/><rect x="215" y="88" width="145" height="82" rx="15"/><rect x="405" y="88" width="145" height="82" rx="15"/><rect x="595" y="88" width="140" height="82" rx="15"/></g><g fill="#eaf4f6" font-size="16" text-anchor="middle"><text x="97" y="122">Target</text><text x="97" y="145" font-size="12">selection</text><text x="287" y="122">Virtual</text><text x="287" y="145" font-size="12">screening</text><text x="477" y="122">Molecular</text><text x="477" y="145" font-size="12">docking</text><text x="665" y="122">Lead</text><text x="665" y="145" font-size="12">optimization</text></g><g id="flow-dots" fill="#ffc978"><circle cx="190" cy="129" r="6"/><circle cx="380" cy="129" r="6"/><circle cx="570" cy="129" r="6"/></g><g stroke="#65e4df" stroke-width="2" fill="none"><path d="M170 129h38m-8-7 8 7-8 7M360 129h38m-8-7 8 7-8 7M550 129h38m-8-7 8 7-8 7"/></g></svg></div><div class="caption">A clean sequential visual explains how computational methods can support, not replace, experimental validation.</div><div class="controls"><button id="replay-flow">Replay workflow</button></div></section>
+</main><footer>Prototype only · External CDN assets require an internet connection · Reduced-motion preference supported</footer>
+<script>
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateHuman(){if(!window.gsap||reduced)return;gsap.killTweensOf('#person,#pipette,.float');gsap.fromTo('#person',{y:8,opacity:.5},{y:0,opacity:1,duration:1.1,ease:'power2.out'});gsap.to('#pipette',{rotation:9,transformOrigin:'left center',yoyo:true,repeat:3,duration:.55,ease:'sine.inOut'});gsap.to('.float',{y:-18,stagger:.25,yoyo:true,repeat:3,duration:1.1,ease:'sine.inOut'});}
+function animateFlow(){if(!window.gsap||reduced)return;gsap.fromTo('#workflow rect',{scale:.92,transformOrigin:'center center',opacity:.45},{scale:1,opacity:1,stagger:.35,duration:.7,ease:'back.out(1.7)'});gsap.fromTo('#flow-dots circle',{scale:.5,opacity:.3},{scale:1.7,opacity:1,stagger:.45,duration:.45,yoyo:true,repeat:1});}
+document.getElementById('replay-human').onclick=animateHuman;document.getElementById('replay-flow').onclick=animateFlow;
+window.addEventListener('load',()=>{animateHuman();animateFlow()});
+let renderer,scene,camera,group,raf,paused=false;
+async function loadThree(){if(renderer)return;const host=document.getElementById('three-stage');try{const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(45,host.clientWidth/host.clientHeight,.1,100);camera.position.z=8;renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(host.clientWidth,host.clientHeight);host.prepend(renderer.domElement);group=new THREE.Group();scene.add(group);scene.add(new THREE.AmbientLight(0xffffff,1.5));const light=new THREE.PointLight(0x65e4df,30);light.position.set(3,4,5);scene.add(light);const pts=[[-2,0,0],[-1,1,0],[0,0,0],[1,1,0],[2,0,0],[0,-1.4,.5],[-1,-1,.4],[1,-1,.4]];const mat=new THREE.MeshStandardMaterial({color:0x65e4df,metalness:.25,roughness:.25});const gold=new THREE.MeshStandardMaterial({color:0xffc978,metalness:.2,roughness:.3});pts.forEach((p,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(i===2?.27:.19,24,18),i%3===0?gold:mat);m.position.set(...p);group.add(m)});const rodmat=new THREE.MeshStandardMaterial({color:0x7caeb8});for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=new THREE.Vector3(...pts[i]),b=new THREE.Vector3(...pts[j]);if(a.distanceTo(b)<1.8){const d=new THREE.Vector3().subVectors(b,a);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,d.length(),8),rodmat);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());group.add(mesh)}}const tick=()=>{raf=requestAnimationFrame(tick);if(!paused){group.rotation.y+=.003;group.rotation.x=Math.sin(Date.now()*.0004)*.08}renderer.render(scene,camera)};tick();new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight)}).observe(host)}catch(e){host.innerHTML='<p style="padding:24px;color:#ffc978">3D scene could not load. Check the internet connection or WebGL support.</p>';console.error(e)}}
+document.getElementById('start-three').onclick=loadThree;document.getElementById('pause-three').onclick=()=>{paused=!paused};
+</script>
+</body></html>
