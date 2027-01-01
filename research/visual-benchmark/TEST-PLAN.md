@@ -4,7 +4,7 @@
 Evaluate the isolated visual prototype before any component is considered for the published Sajeda presentation. The production presentation and GitHub Pages workflow must remain unchanged during this benchmark.
 
 ## Prototype
-- `index.html`: four scenes — human researcher (SVG/GSAP), molecular-inspired 3D scene (Three.js), pharmacovigilance trend (SVG), and CADD workflow (GSAP).
+- `index.html`: four scenes — human research photograph with GSAP camera drift and lab overlays, molecular-inspired 3D scene (Three.js), pharmacovigilance trend (SVG), and CADD workflow (GSAP).
 - Branch: `visual-benchmark-phase-01`
 - This is a visual prototype, not validated scientific content. The trend chart is illustrative; the 3D model is not chemically accurate.
 
@@ -12,7 +12,7 @@ Evaluate the isolated visual prototype before any component is considered for th
 
 ### A. Functional checks
 - Open the page over HTTPS with an active internet connection.
-- Confirm the researcher scene appears and the replay button animates it.
+- Confirm the researcher photograph appears; replay should animate the camera drift, scan line, focus brackets and lab readout. The human subject itself is a still photograph.
 - Select **Load 3D scene**; confirm the canvas appears and the model rotates.
 - Select **Pause / resume**; confirm rotation stops and resumes.
 - Confirm the signal chart and CADD workflow render.
@@ -64,6 +64,6 @@ Do not assign scores until the corresponding checks have been performed. Record 
 
 ## Known limitations
 - GSAP and Three.js are loaded from public CDNs; the prototype needs an internet connection.
-- The researcher is a custom SVG illustration, not a recorded or photorealistic human animation.
+- The researcher scene uses a real still photograph with animated camera movement and interface overlays; the person in the photograph does not physically move.
 - The molecular structure is illustrative and must not be used to communicate a real molecule's geometry.
 - No device performance scores have been collected yet.
