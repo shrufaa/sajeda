@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="theme-color" content="#123b52"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Experimental redesign of Sajeda presentation with corrected slide structure, mobile layout and optimized visuals.">
+<title>Sajeda | Innovation Preview V4 — Structural & Mobile Repair</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/theme/white.css">
+<style>
+:root{--r-background-color:#071827;--r-main-color:#eaf4fb;--r-heading-color:#f7fbff;--r-link-color:#45d2c3;--r-selection-background-color:#1b9e9a}
+html,body{background:#071827}
+.reveal{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(16px,2.1vw,27px);color:#eaf4fb}
+.reveal .slides section{box-sizing:border-box;text-align:left;padding:34px 54px 42px;min-height:100%;border-radius:18px;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background-color:#0a2033;background-image:linear-gradient(90deg,rgba(4,18,33,.96) 0%,rgba(5,22,39,.89) 50%,rgba(5,22,39,.62) 100%),var(--scene,linear-gradient(135deg,#102f47,#071827));background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 24px 80px rgba(0,0,0,.24)}
+.reveal .slides section:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 88% 15%,rgba(57,207,194,.18),transparent 30%),linear-gradient(130deg,transparent 55%,rgba(255,255,255,.035));animation:ambient 9s ease-in-out infinite alternate}
+.reveal .slides section>*{position:relative;z-index:1}
+.reveal h1,.reveal h2,.reveal h3{color:#f7fbff;font-weight:800;letter-spacing:-.035em;text-shadow:0 3px 24px rgba(0,0,0,.22)}
+.reveal h1{font-size:2.4em;line-height:1.03;max-width:11em;margin:.18em 0 .35em}
+.reveal h2{font-size:1.45em;line-height:1.12;margin:.12em 0 .52em;max-width:24em}
+.reveal h3{font-size:1em}
+.reveal p,.reveal li{line-height:1.36}
+.reveal ul{display:block;margin:.35em 0;padding-left:1.15em}
+.reveal li{margin:.24em 0}
+.kicker{display:inline-block;font-size:.43em;letter-spacing:.19em;text-transform:uppercase;color:#6be3d3;font-weight:900;border:1px solid rgba(107,227,211,.42);background:rgba(10,73,82,.38);padding:.48em .8em;border-radius:999px;margin-bottom:.45em}
+.sub{font-size:.72em;color:#d7e7f2;max-width:31em;margin:.65em 0!important}
+.small{font-size:.45em!important;color:#c4d5e2}
+.source{font-size:.39em!important;color:#b3c6d4;margin-top:.65em!important}
+.source a,.reveal a{color:#70e3d4;text-decoration:underline;text-underline-offset:3px}
+.panel{background:rgba(241,249,252,.94);color:#17384b;border:1px solid rgba(255,255,255,.55);border-left:5px solid #31b9ac;border-radius:17px;padding:.65em .85em;text-align:left;font-size:.67em;box-shadow:0 12px 32px rgba(0,0,0,.17);backdrop-filter:blur(8px)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+.tile{background:rgba(246,251,253,.95);color:#19394c;border:1px solid rgba(255,255,255,.5);border-radius:16px;padding:.68em .78em;font-size:.66em;box-shadow:0 12px 28px rgba(0,0,0,.15);animation:riseIn .6s both}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start;margin:.65em 0}
+.step{background:rgba(15,83,99,.72);border:1px solid rgba(92,224,209,.5);color:#e8fffb;border-radius:999px;padding:.5em .78em;font-size:.57em;box-shadow:0 5px 20px rgba(0,0,0,.15)}
+.arrow{color:#6be3d3;font-weight:900}
+.metric{font-size:1.5em;color:#65e1d0;font-weight:900}
+.rtl{direction:rtl;text-align:right;font-size:.62em;color:#d8e6ef}
+.visual-card{width:min(100%,1000px);margin:.45em 0;padding:.45em .7em;background:rgba(246,251,253,.96);color:#18394b;border:1px solid rgba(255,255,255,.6);border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.2);backdrop-filter:blur(10px)}
+.visual-title{font-size:.48em!important;letter-spacing:.12em;text-transform:uppercase;color:#087e8b;margin:.12em 0 .3em!important;font-weight:900}
+.viz{width:min(100%,1000px);height:auto;display:block;margin:.45em auto 0;overflow:visible;max-height:220px}
+.viz text{font-family:Arial,sans-serif;fill:#173d50;font-size:18px;font-weight:700}
+.viz .node{fill:#eef6f7;stroke:#8bb9c0;stroke-width:2}
+.viz .node-accent{fill:#d9f2ed;stroke:#299a91;stroke-width:2}
+.viz .line{fill:none;stroke:#087e8b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.viz .soft{fill:#607681;font-size:14px;font-weight:500}
+.viz .dot,.viz .pulse{fill:#e4a33f;transform-box:fill-box;transform-origin:center;animation:diagramPulse 2.5s ease-in-out infinite}
+.diagram-note,.visual-caption{font-size:.42em!important;color:#5c7482;margin:.22em auto!important}
+.data-chips{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:.35em auto}
+.data-chip{background:#fff;border:1px solid #c9dfe2;border-radius:999px;padding:.35em .68em;font-size:.48em;color:#244d5c}
+.callout-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:.42em auto}
+.callout{background:rgba(246,251,253,.96);color:#19394c;border-radius:13px;padding:.5em;text-align:left;font-size:.49em;line-height:1.3;border-top:3px solid #39b7a9;box-shadow:0 9px 24px rgba(0,0,0,.13)}
+.callout b{display:block;color:#15566a;margin-bottom:.15em}
+.case-banner{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;background:rgba(255,247,232,.97);color:#4f3b1d;border:1px solid #efd7a8;border-radius:13px;padding:.48em .65em;margin:.42em auto;font-size:.52em}
+.case-banner strong{color:#8a5b12}
+.reveal .controls{color:#55d9ca}
+.reveal .progress{color:#55d9ca;height:4px}
+.reveal .slide-number{font-size:13px;background:#0c344b;border:1px solid #2e777b;border-radius:8px;padding:5px 8px;color:#e9fbff}
+.reveal .slides section .notes-hint{font-size:.35em;color:#a9c2d1;margin-top:.35em}
+.reveal .slides section:first-child{display:flex!important;flex-direction:column;justify-content:center}
+.reveal .slides section:first-child .visual-card{max-width:480px;background:rgba(5,26,44,.3);border-color:rgba(110,226,216,.35);box-shadow:none}
+.reveal .slides section:first-child .viz text{fill:#e8fbff}
+.reveal .slides section:first-child .sub{font-size:.84em;max-width:23em}
+.reveal .slides section:nth-child(19) ul{columns:2;column-gap:2em;font-size:.82em}
+.reveal .slides section:nth-child(19) li{break-inside:avoid;margin:.22em 0}
+@keyframes diagramPulse{0%,100%{opacity:.55;transform:scale(.88)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ambient{from{opacity:.55;transform:translateX(-1%)}to{opacity:1;transform:translateX(1%)}}
+@media(max-width:800px){.reveal{font-size:21px}.reveal .slides section{padding:22px 24px 32px}.cols{grid-template-columns:1fr 1fr}.callout-row{grid-template-columns:1fr 1fr}.viz{max-height:180px}.reveal .slides section:nth-child(19) ul{columns:1}}
+@media(max-width:560px){.reveal{font-size:18px}.reveal .slides section{padding:16px 16px 28px;border-radius:12px}.reveal h1{font-size:2em}.reveal h2{font-size:1.25em}.cols{grid-template-columns:1fr}.callout-row{grid-template-columns:1fr}.visual-card{padding:.35em}.viz{max-height:155px}.reveal .slides section:first-child .visual-card{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.viz .dot,.viz .pulse,.reveal .slides section:before,.tile{animation:none!important;transition:none!important}}
+
+/* INNOVATION PREVIEW V2 — distinct editorial scenes, no heavy animation dependency */
+.reveal .slides section.case-scene{background-position:center;background-size:cover}
+.reveal .slides section.case-scene:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.9}
+.reveal .slides section.case-scene>*{position:relative;z-index:1}
+.case-art{position:relative;isolation:isolate;width:100%;height:178px;margin:.22em 0 .55em;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 45px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.24)}
+.case-art svg{width:100%;height:100%;max-height:178px;overflow:visible}
+.case-art .art-caption{position:absolute;left:18px;bottom:12px;display:flex;flex-direction:column;gap:3px;max-width:45%;padding:9px 13px;border-radius:12px;background:rgba(5,20,32,.78);backdrop-filter:blur(8px);color:#f4fbff;font-size:.42em;line-height:1.25;text-align:left}
+.art-caption b{font-size:1.12em;color:#fff}
+.art-caption span{color:#d8e7ef}
+.case-thalidomide .case-art{background:radial-gradient(ellipse at 50% 48%,#735a43 0%,#302b2b 54%,#17212b 100%)}
+.thal-art .timeline{stroke:url(#thalLine);stroke-width:4;stroke-linecap:round}
+.thal-node circle{fill:#243a43;stroke:#e8c99a;stroke-width:3}
+.thal-node.focus circle{fill:#a86f3e;stroke:#ffe2b6;stroke-width:4;filter:drop-shadow(0 0 13px #e4b879)}
+.thal-node text{fill:#fff4df;font-size:23px;font-weight:800;text-anchor:middle}
+.thal-node .minor{font-size:17px;fill:#eadac4;font-weight:500}
+.history-pulse{fill:none;stroke:#f2d6a8;stroke-width:2;stroke-dasharray:6 7;animation:dashFlow 7s linear infinite}
+.shield-mark path:first-child{fill:#d6b17b;stroke:#fff0d4;stroke-width:2}
+.shield-mark path:last-child{fill:none;stroke:#263b3b;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.case-vioxx .case-art{background:radial-gradient(ellipse at 55% 50%,#612e3c 0%,#301e31 58%,#171b2b 100%)}
+.ecg-base{fill:none;stroke:rgba(255,255,255,.17);stroke-width:7;stroke-linecap:round}
+.ecg-run{fill:none;stroke:#ffb0a8;stroke-width:4;stroke-linejoin:round;stroke-dasharray:1100;stroke-dashoffset:1100;animation:ecgTrace 4s ease-in-out infinite}
+.heart-mark path:first-child{fill:url(#vioxxGlow);stroke:#ffe0dc;stroke-width:3;filter:drop-shadow(0 0 15px rgba(255,105,116,.45))}
+.heart-line{fill:none;stroke:#702b40;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.risk-label rect{fill:rgba(255,237,232,.94);stroke:#ffb0a8;stroke-width:2}
+.risk-label text{fill:#642b3d;font-size:17px;font-weight:900;text-anchor:middle}
+.case-librax .case-art{background:radial-gradient(ellipse at 50% 50%,#294f62 0%,#152c40 60%,#111d31 100%)}
+.connector{fill:none;stroke:#91d8d1;stroke-width:3;stroke-dasharray:7 7;animation:dashFlow 8s linear infinite}
+.capsule rect{fill:#f7f1e5;stroke:#fff;stroke-width:4;filter:drop-shadow(0 9px 10px rgba(0,0,0,.4))}
+.capsule path{stroke:#b3a48c;stroke-width:3}
+.path-node circle{fill:#d9f3ef;stroke:#65c9bd;stroke-width:3}
+.path-node path{fill:#268b8c;stroke:#176a74;stroke-width:2}
+.path-node text{fill:#f4ffff;font-size:19px;font-weight:900;text-anchor:middle}
+.risk-pill rect{fill:rgba(255,255,255,.94);stroke:#9bd9d1;stroke-width:2}
+.risk-pill text{fill:#173d50;font-size:17px;font-weight:800;text-anchor:middle}
+.case-cadd .case-art{background:radial-gradient(ellipse at 55% 48%,#173f55 0%,#0c263e 55%,#081827 100%)}
+.protein-shell{position:absolute;right:8%;top:15%;width:31%;height:66%;border-radius:48% 52% 42% 58%;transform:rotate(-14deg);background:linear-gradient(135deg,rgba(79,190,182,.36),rgba(57,109,163,.16));border:2px solid rgba(133,222,215,.55);box-shadow:inset 0 0 30px rgba(81,213,204,.16),0 0 35px rgba(44,182,186,.18);filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))}
+.pocket{position:absolute;left:12%;top:32%;width:55%;height:38%;border-radius:48%;background:radial-gradient(ellipse,rgba(4,13,28,.92),rgba(18,67,87,.65));border:2px dashed rgba(255,207,126,.7)}
+.protein-ridge{position:absolute;display:block;border:5px solid rgba(117,203,196,.35);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(35deg)}
+.ridge-a{inset:8% 10% 40% 18%}.ridge-b{inset:40% 14% 8% 30%;transform:rotate(205deg)}.ridge-c{inset:20% 32% 25% 5%;transform:rotate(95deg)}
+.molecule-model{position:absolute;left:9%;top:5%;width:52%!important;height:90%!important;overflow:visible;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4));animation:moleculeFloat 6s ease-in-out infinite}
+.molecule-model .bonds{fill:none;stroke:#c7e6f3;stroke-width:8;stroke-linecap:round}
+.molecule-model .atoms circle{fill:#ffca7a;stroke:#fff0d0;stroke-width:3}
+.molecule-model .atoms circle:nth-child(3n){fill:#64d4ca}
+.cadd-label{position:absolute;padding:5px 10px;border-radius:99px;background:rgba(4,18,32,.78);border:1px solid rgba(111,222,213,.55);color:#c8f7f0;font-size:.34em;letter-spacing:.12em;font-weight:900}
+.label-target{right:9%;top:8%}.label-dock{left:8%;top:9%}.label-test{right:8%;bottom:13%}
+@keyframes dashFlow{to{stroke-dashoffset:-130}}
+@keyframes ecgTrace{0%{stroke-dashoffset:1100;opacity:.4}45%,80%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-1100;opacity:.35}}
+@keyframes moleculeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media(max-width:800px){.case-art{height:145px;border-radius:15px}.case-art svg{max-height:145px}.case-art .art-caption{left:8px;bottom:7px;max-width:53%;font-size:.37em;padding:6px 8px}.risk-label text{font-size:20px}.risk-pill text{font-size:20px}.thal-node text{font-size:26px}.thal-node .minor{font-size:18px}}
+@media(max-width:560px){.case-art{height:112px;margin:.15em 0 .38em}.case-art svg{max-height:112px}.case-art .art-caption{max-width:60%;font-size:.34em}.case-art .art-caption span{display:none}.cadd-label{font-size:.31em;padding:3px 6px}.protein-shell{right:5%;width:36%}.molecule-model{left:2%;width:58%!important}}
+@media(prefers-reduced-motion:reduce){.case-art *, .case-art *:before,.case-art *:after{animation:none!important;transition:none!important}}
+
+
+/* V3: additional topic-specific motion scenes */
+.v3-scene{position:relative;height:112px;max-width:920px;margin:.28em 0 .5em;border-radius:15px;overflow:hidden;background:linear-gradient(110deg,#102d43,#17475a 55%,#10283c);border:1px solid rgba(111,222,213,.36);box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.v3-scene svg{width:100%;height:100%;display:block}
+.v3-scene .v3-line{fill:none;stroke:#72d9cf;stroke-width:3;stroke-linecap:round;stroke-dasharray:8 8;animation:v3Flow 8s linear infinite}
+.v3-scene .v3-node{fill:#e8f8f6;stroke:#6bd8ce;stroke-width:3}
+.v3-scene .v3-hot{fill:#f4bd70;stroke:#fff0d4;stroke-width:3;filter:drop-shadow(0 0 9px rgba(244,189,112,.6));animation:v3Pulse 2.4s ease-in-out infinite}
+.v3-scene text{font:700 16px Arial,sans-serif;fill:#eaf8fb}
+.v3-scene .v3-sub{font-size:12px;fill:#a9d3dc;font-weight:500}
+.v3-scene .v3-caption{position:absolute;right:12px;top:10px;color:#b9f2e9;font-size:.35em;letter-spacing:.12em;font-weight:900;text-transform:uppercase}
+.v3-scene .v3-patient{fill:#d9f0f2;stroke:#6bd8ce;stroke-width:3}
+.v3-scene .v3-person{fill:#f2c27b;stroke:#fff0d4;stroke-width:2}
+@keyframes v3Flow{to{stroke-dashoffset:-128}}
+@keyframes v3Pulse{0%,100%{transform:scale(.86);transform-box:fill-box;transform-origin:center;opacity:.7}50%{transform:scale(1.18);opacity:1}}
+@media(max-width:560px){.v3-scene{height:76px;margin:.16em 0 .28em}.v3-scene text{font-size:18px}.v3-scene .v3-sub{font-size:13px}.v3-scene .v3-caption{font-size:.29em;right:7px;top:6px}}
+@media(prefers-reduced-motion:reduce){.v3-scene *{animation:none!important}}
+
+
+.reveal .slides section{scrollbar-width:thin;scrollbar-color:rgba(107,227,211,.55) transparent}
+.reveal .slides section::-webkit-scrollbar{width:5px}
+.reveal .slides section::-webkit-scrollbar-thumb{background:rgba(107,227,211,.45);border-radius:8px}
+.reveal .slides section:focus{outline:none}
+.reveal .slides section .source{overflow-wrap:anywhere}
+.reveal .slides section .tile,.reveal .slides section .panel,.reveal .slides section .visual-card{max-width:100%}
+@media(max-width:560px){.reveal .slides section{padding:15px 14px 36px;border-radius:10px}.reveal h2{line-height:1.15}.case-art{height:116px}.v3-scene{height:76px}}
+</style>
+</head>
+<body><div class="reveal"><div class="slides">
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1656331797721-b593b8f00297?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">SAJEDA · ACADEMIC PRESENTATION</p>
+<h1>Pharmacovigilance in Practice</h1>
+<div class="visual-card"><svg class="viz" viewBox="0 0 900 180" role="img" aria-label="Abstract molecule network representing drug discovery and patient safety"><g stroke="#7eafb4" stroke-width="3"><path d="M250 90L350 35L450 90L550 35L650 90L550 145L450 90L350 145Z" fill="none"/><path d="M250 90L150 35M650 90L750 35M650 90L750 145"/></g><g><circle class="node-accent" cx="250" cy="90" r="25"/><circle class="node" cx="350" cy="35" r="19"/><circle class="node" cx="450" cy="90" r="27"/><circle class="node" cx="550" cy="35" r="19"/><circle class="node-accent" cx="650" cy="90" r="25"/><circle class="node" cx="550" cy="145" r="19"/><circle class="node" cx="350" cy="145" r="19"/><circle class="pulse" cx="450" cy="90" r="8"/></g><g text-anchor="middle"><text class="soft" x="120" y="25">DISCOVERY</text><text class="soft" x="780" y="25">PATIENT SAFETY</text></g></svg></div>
+<p class="sub">Real-World Examples and the Role of CADD in a Safer Future</p>
+<p class="small">Presenter: [Name] · Institution: [Institution] · [Date]</p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة المقترحة: 45 ثانية. ابدأ بسؤال: هل تكفي التجارب السريرية وحدها لمعرفة كل مخاطر الدواء؟ وضّح أن العرض يربط بين متابعة سلامة الدواء بعد الاستخدام وبين الأدوات الحاسوبية التي قد تساعد على تصميم مركبات أكثر أمانًا.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1748281296151-b3209b37e1cb?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">01 · THE BIG PICTURE</p><h2>Drug safety is a life-cycle responsibility</h2>
+<div class="flow"><span class="step">Discovery</span><span class="arrow">→</span><span class="step">Preclinical</span><span class="arrow">→</span><span class="step">Clinical trials</span><span class="arrow">→</span><span class="step">Authorization</span><span class="arrow">→</span><span class="step">Real-world use</span></div>
+<div class="panel"><div class="visual-card"><p class="visual-title">One medicine · continuous safety lifecycle</p><svg class="viz" viewBox="0 0 1000 190" role="img" aria-label="Drug development and safety monitoring lifecycle"><defs><marker id="lifeArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#087e8b" stroke-width="1.5"/></marker></defs><path class="line" marker-end="url(#lifeArr)" d="M135 72H250M315 72H430M495 72H610M675 72H790"/><g text-anchor="middle"><circle class="node-accent" cx="95" cy="72" r="39"/><circle class="node" cx="275" cy="72" r="39"/><circle class="node" cx="455" cy="72" r="39"/><circle class="node" cx="635" cy="72" r="39"/><circle class="node-accent" cx="835" cy="72" r="39"/><text x="95" y="78">01</text><text x="275" y="78">02</text><text x="455" y="78">03</text><text x="635" y="78">04</text><text x="835" y="78">05</text><text class="soft" x="95" y="137">Discovery</text><text class="soft" x="275" y="137">Preclinical</text><text class="soft" x="455" y="137">Clinical</text><text class="soft" x="635" y="137">Approval</text><text class="soft" x="835" y="137">Real world</text><text x="835" y="174" class="soft">Continuous monitoring</text></g><path class="line" d="M835 112V154H95V112" stroke-dasharray="6 6"/></svg><p class="visual-caption">Authorization is a milestone—not the end of safety evaluation.</p></div>
+<div class="panel">Pre-approval studies cannot fully represent every patient, comorbidity, co-medication, duration of exposure, or rare outcome.</div>
+<p class="source">Source: WHO, What is Pharmacovigilance? <a href="https://www.who.int/teams/regulation-prequalification/regulation-and-safety/Pharmacovigilance" target="_blank">WHO</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة. اشرح أن التجارب قبل الترخيص ضرورية لكنها تجرى على أعداد منتقاة ولمدد محددة. لذلك قد لا تظهر الأحداث النادرة أو المتأخرة أو المرتبطة بفئات لم تكن ممثلة بما يكفي. المراقبة تستمر طوال دورة حياة الدواء.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1766297247924-6638d54e7c89?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">02 · LEARNING OBJECTIVES</p><h2>By the end of this presentation</h2>
+<div class="visual-card"><p class="visual-title">The learning journey</p><svg class="viz" viewBox="0 0 900 155" role="img" aria-label="Five learning goals from definitions to critical appraisal"><path class="line" d="M110 62H790"/><g text-anchor="middle"><circle class="node-accent" cx="110" cy="62" r="30"/><circle class="node" cx="280" cy="62" r="30"/><circle class="node" cx="450" cy="62" r="30"/><circle class="node" cx="620" cy="62" r="30"/><circle class="node-accent" cx="790" cy="62" r="30"/><text x="110" y="68">1</text><text x="280" y="68">2</text><text x="450" y="68">3</text><text x="620" y="68">4</text><text x="790" y="68">5</text><text class="soft" x="110" y="117">Define</text><text class="soft" x="280" y="117">Detect</text><text class="soft" x="450" y="117">Learn</text><text class="soft" x="620" y="117">Design</text><text class="soft" x="790" y="117">Evaluate</text></g></svg></div><ul><li>Define pharmacovigilance and its core activities.</li><li>Explain how safety information becomes a signal and then an action.</li><li>Learn from documented real-world safety examples.</li><li>Describe CADD approaches relevant to safer drug design.</li><li>Evaluate opportunities, limitations, and validation needs.</li></ul>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: 45 ثانية. قدّم الأهداف باعتبارها خريطة العرض: نفهم النظام أولًا، ثم نرى أمثلة عملية، ثم نناقش أين يمكن للحوسبة أن تضيف قيمة وأين تتوقف حدودها.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1758691461957-474a7686e388?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">03 · DEFINITION</p><h2>What is pharmacovigilance?</h2>
+<p class="sub">“The science and activities relating to the detection, assessment, understanding and prevention of adverse effects or any other medicine-related problem.”</p>
+<p class="small">World Health Organization (WHO)</p><div class="visual-card"><p class="visual-title">Four connected activities in the WHO definition</p><div class="data-chips"><span class="data-chip">01 · Detection</span><span class="data-chip">02 · Assessment</span><span class="data-chip">03 · Understanding</span><span class="data-chip">04 · Prevention</span></div><svg class="viz" viewBox="0 0 900 110" role="img" aria-label="Four connected activities of pharmacovigilance"><path class="line" d="M135 48H765"/><circle class="node-accent" cx="135" cy="48" r="20"/><circle class="node" cx="345" cy="48" r="20"/><circle class="node" cx="555" cy="48" r="20"/><circle class="node-accent" cx="765" cy="48" r="20"/></svg></div>
+<div class="cols"><div class="tile"><b>Purpose</b><br>Protect patients and public health.</div><div class="tile"><b>Outcome</b><br>Maintain a favorable benefit–risk balance.</div></div>
+<p class="source"><a href="https://www.who.int/teams/regulation-prequalification/regulation-and-safety/Pharmacovigilance" target="_blank">WHO Pharmacovigilance</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة. اقرأ التعريف بالإنجليزية ثم اشرحه بالعربية. ركّز على أربعة أفعال: الكشف، التقييم، الفهم، الوقاية. اليقظة الدوائية ليست مجرد استقبال بلاغات؛ بل منظومة تحول المعلومات إلى فهم وقرارات تقلل الضرر.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">04 · CORE CONCEPTS</p><h2>From an event to a safety decision</h2>
+<div class="cols"><div class="tile"><b>Adverse event (AE)</b><br>An unfavorable medical occurrence after a medicine is used; causality is not necessarily established.</div><div class="tile"><b>Adverse drug reaction (ADR)</b><br>A harmful and unintended response for which a causal relationship is at least reasonably possible.</div><div class="tile"><b>Safety signal</b><br>Information suggesting a new or changed possible causal association that warrants assessment.</div><div class="tile"><b>Risk minimization</b><br>Measures intended to prevent or reduce harm and support safer use.</div></div>
+<div class="visual-card"><p class="visual-title">Do not confuse an event with a proven cause</p><svg class="viz" viewBox="0 0 900 205" role="img" aria-label="Evidence pathway from adverse event report to signal assessment and regulatory action"><path class="line" d="M205 88H345M555 88H695"/><rect class="node" x="25" y="38" width="180" height="100" rx="14"/><rect class="node-accent" x="345" y="38" width="210" height="100" rx="14"/><rect class="node" x="695" y="38" width="180" height="100" rx="14"/><g text-anchor="middle"><text x="115" y="72">AE report</text><text class="soft" x="115" y="98">Temporal event</text><text x="450" y="72">Signal</text><text class="soft" x="450" y="98">Hypothesis to assess</text><text x="785" y="72">Decision</text><text class="soft" x="785" y="98">Evidence-based action</text></g><text x="275" y="67" class="soft" text-anchor="middle">screen</text><text x="625" y="67" class="soft" text-anchor="middle">evaluate</text><path d="M115 151V176H785V151" fill="none" stroke="#d59b3c" stroke-width="3" stroke-dasharray="7 6"/><text x="450" y="197" text-anchor="middle" class="soft">Causality is assessed using the totality of evidence</text></svg></div><div class="case-banner"><strong>Mini-example:</strong> A patient develops a rash after starting a medicine. Timing matters, but infection, other medicines and clinical history must also be assessed.</div>
+<p class="source">Terminology should be aligned with applicable WHO / ICH / regulator guidance.</p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و15 ثانية. وضّح الفرق المهم: الحدث الضار لا يثبت وحده أن الدواء سببه. البلاغ قد يساهم في تكوين إشارة، والإشارة تحتاج تقييمًا قبل اتخاذ قرار. هذا التمييز يمنع المبالغة في تفسير قواعد بيانات البلاغات.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">05 · THE PRACTICAL WORKFLOW</p><h2>The pharmacovigilance cycle</h2>
+<div class="flow"><span class="step">Collect</span><span class="arrow">→</span><span class="step">Validate & code</span><span class="arrow">→</span><span class="step">Detect signal</span><span class="arrow">→</span><span class="step">Assess</span><span class="arrow">→</span><span class="step">Act</span><span class="arrow">→</span><span class="step">Communicate</span></div>
+<div class="panel">Possible actions: update product information, issue safety communications, conduct further studies, introduce risk-minimization measures, or in exceptional cases withdraw a product.</div>
+<svg class="viz" viewBox="0 0 900 250" role="img" aria-label="Pharmacovigilance cycle: collect, validate, detect, assess, act, communicate, and monitor"><defs><marker id="pvArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#087e8b" stroke-width="1.5"/></marker></defs><path class="line" marker-end="url(#pvArrow)" d="M145 72 H245 M365 72 H465 M585 72 H685 M745 105 V160 H585 M465 190 H365 M245 190 H145"/><rect class="node" x="35" y="42" width="110" height="60" rx="12"/><rect class="node" x="255" y="42" width="110" height="60" rx="12"/><rect class="node-accent" x="475" y="42" width="110" height="60" rx="12"/><rect class="node" x="695" y="42" width="110" height="60" rx="12"/><rect class="node" x="475" y="160" width="110" height="60" rx="12"/><rect class="node" x="255" y="160" width="110" height="60" rx="12"/><rect class="node" x="35" y="160" width="110" height="60" rx="12"/><g text-anchor="middle"><text x="90" y="78">Collect</text><text x="310" y="78">Validate</text><text x="530" y="78">Detect</text><text x="750" y="78">Assess</text><text x="530" y="196">Act</text><text x="310" y="196">Communicate</text><text x="90" y="196">Monitor</text></g><circle class="dot" cx="530" cy="28" r="6"/></svg><p class="diagram-note">A continuous learning cycle: every action is followed by monitoring.</p>
+<p class="source">Sources: <a href="https://ich.org/guidelines/e2e/" target="_blank">ICH E2E</a> · <a href="https://www.sciencedirect.com/science/article/pii/S2667318521000052" target="_blank">Signal detection review (2021, open access)</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و15 ثانية. اشرح الخطوات بالتسلسل. بعد جمع البلاغات يتم التحقق من اكتمالها وترميزها، ثم تحليلها. الإشارة ليست حكمًا نهائيًا؛ بل بداية تقييم قد يحتاج بيانات إضافية ودراسات وبائية أو سريرية. ثم تأتي الاستجابة والتواصل ومتابعة أثر الإجراء.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1582560475093-ba66accbc424?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">06 · DATA IN PRACTICE</p><h2>Where does safety information come from?</h2>
+<div class="cols"><div class="tile"><b>Passive surveillance</b><br>Spontaneous reports from patients, clinicians, and companies.</div><div class="tile"><b>Active surveillance</b><br>Planned monitoring using healthcare records, claims, registries, or cohorts.</div><div class="tile"><b>Clinical evidence</b><br>Trials, observational studies, and post-authorization safety studies.</div><div class="tile"><b>Context</b><br>Exposure, outcomes, medical history, co-medications, and population characteristics.</div></div>
+<div class="visual-card"><p class="visual-title">Multiple evidence streams answer different questions</p><svg class="viz" viewBox="0 0 900 225" role="img" aria-label="Patient safety information network with reports, electronic records, registries and clinical studies"><g stroke="#78aeb3" stroke-width="3" fill="none"><path d="M450 112L170 48M450 112L730 48M450 112L170 180M450 112L730 180"/></g><circle class="node-accent" cx="450" cy="112" r="62"/><rect class="node" x="55" y="15" width="230" height="65" rx="13"/><rect class="node" x="615" y="15" width="230" height="65" rx="13"/><rect class="node" x="55" y="148" width="230" height="65" rx="13"/><rect class="node" x="615" y="148" width="230" height="65" rx="13"/><g text-anchor="middle"><text x="450" y="108">PATIENT</text><text class="soft" x="450" y="132">Safety outcomes</text><text x="170" y="43">Spontaneous reports</text><text class="soft" x="170" y="64">Patients · clinicians</text><text x="730" y="43">Health records</text><text class="soft" x="730" y="64">EHR · claims</text><text x="170" y="176">Registries</text><text class="soft" x="170" y="197">Longitudinal follow-up</text><text x="730" y="176">Studies</text><text class="soft" x="730" y="197">Trials · observational</text></g></svg></div><div class="callout-row"><div class="callout"><b>Passive reports</b>Useful for unexpected signals; often lack exposure denominators.</div><div class="callout"><b>Active data</b>Can estimate rates when cohorts and outcomes are well defined.</div><div class="callout"><b>Triangulation</b>Different sources help test consistency and alternative explanations.</div></div>
+<p class="source">Sources: FDA <a href="https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence" target="_blank">Real-World Evidence</a> · <a href="https://www.sciencedirect.com/science/article/pii/S0165614721001784" target="_blank">Safety of medicines and vaccines (2021, open access)</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و15 ثانية. قارن البلاغات التلقائية التي قد تكشف أحداثًا غير متوقعة لكنها تعاني نقص الإبلاغ وغياب مقام التعرض، بالمراقبة النشطة التي تستخدم بيانات الرعاية الصحية ويمكن أن تساعد في تقدير معدلات الحدوث عند تصميمها جيدًا. لا توجد قاعدة بيانات واحدة تجيب عن كل الأسئلة.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1748281296151-b3209b37e1cb?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">07 · LIBYA: LOCAL CONTEXT</p><h2>Pharmacovigilance in Libya: a practical gap</h2>
+<div class="cols">
+<div class="tile"><div class="metric">408</div>pharmacists completed a Tripoli survey (2019–2020).</div>
+<div class="tile"><div class="metric">28.9%</div>correctly defined pharmacovigilance.</div>
+<div class="tile"><div class="metric">14.7%</div>knew that a pharmacovigilance centre existed.</div>
+<div class="tile"><div class="metric">73%</div>said they would practise pharmacovigilance if trained.</div>
+</div>
+<div class="case-banner"><strong>What this means:</strong> training, clear reporting pathways, feedback to reporters and stronger institutional awareness are practical priorities.</div>
+<p class="source">Atia A, Botto A, Alarbi S. East Mediterr Health J. 2021;27(7):693–697. <a href="https://doi.org/10.26719/2021.27.7.693" target="_blank">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34369584/" target="_blank">PubMed</a></p>
+<p class="small">Important limitation: this was a cross-sectional survey of pharmacists in Tripoli, not a nationwide survey or a measurement of current national performance.</p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: نحو 55 ثانية. اربط الموضوع بواقع ليبيا دون تعميم. الدراسة نُفذت في طرابلس وجمعت استجابات 408 صيادلة خلال 2019–2020. أظهرت أن 28.9% فقط عرّفوا اليقظة الدوائية بصورة صحيحة، و14.7% عرفوا بوجود مركز لليقظة الدوائية، بينما قال 73% إنهم مستعدون للممارسة إذا تلقوا تدريبًا. الرسالة ليست لوم العاملين؛ بل أن التدريب وقنوات الإبلاغ الواضحة والتغذية الراجعة يمكن أن تحسن المشاركة. لا تصف الأرقام بأنها تمثل كل ليبيا أو الوضع الحالي.</aside>
+</section>
+<section class="scene case-scene case-thalidomide" style="--scene:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&fm=jpg&q=65&w=1200')">
+<p class="kicker">08 · REAL-WORLD CASE 1</p><h2>Thalidomide: a turning point in medicine safety</h2>
+<div class="case-art thal-art" role="img" aria-label="Respectful historical safety timeline showing medicine use, recognition of pregnancy-related harm, and stronger safeguards">
+<svg viewBox="0 0 1000 190" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="thalLine" x1="0" x2="1"><stop stop-color="#e5bd83"/><stop offset="1" stop-color="#fff0d6"/></linearGradient></defs>
+<path class="timeline" d="M120 94H880"/>
+<g class="thal-node"><circle cx="160" cy="94" r="36"/><text x="160" y="101">1950s</text><text class="minor" x="160" y="153">Widespread use</text></g>
+<g class="thal-node focus"><circle cx="500" cy="94" r="43"/><text x="500" y="101">1961</text><text class="minor" x="500" y="153">Safety signal</text></g>
+<g class="thal-node"><circle cx="840" cy="94" r="36"/><text x="840" y="101">TODAY</text><text class="minor" x="840" y="153">Stronger safeguards</text></g>
+<path class="history-pulse" d="M160 48V24H500V38M500 38V24H840V48"/>
+<g class="shield-mark" transform="translate(465 13)"><path d="M35 0L67 12V37C67 58 51 72 35 80C19 72 3 58 3 37V12Z"/><path d="M20 39L31 50L52 27"/></g>
+</svg><div class="art-caption"><b>A turning point</b><span>From assumed safety to systematic evidence, reporting and protection of vulnerable populations.</span></div></div>
+<div class="cols"><div class="tile"><div class="metric">1950s–1960s</div>Use as a sedative and for pregnancy-related nausea in several countries.</div><div class="tile"><div class="metric">1961</div>Reports and clinical observations linked exposure during pregnancy with severe congenital abnormalities; the drug was withdrawn in many markets.</div></div>
+<div class="panel"><div class="visual-card"><p class="visual-title">A historical lesson in protecting vulnerable populations</p><svg class="viz" viewBox="0 0 900 170" role="img" aria-label="Historical thalidomide safety timeline"><path class="line" d="M110 72H790"/><circle class="node" cx="150" cy="72" r="22"/><circle class="node-accent" cx="450" cy="72" r="25"/><circle class="node" cx="750" cy="72" r="22"/><g text-anchor="middle"><text x="150" y="32">1950s</text><text x="450" y="28">1961</text><text x="750" y="32">Aftermath</text><text class="soft" x="150" y="118">Medicine used in</text><text class="soft" x="150" y="138">several countries</text><text class="soft" x="450" y="118">Pregnancy-related</text><text class="soft" x="450" y="138">harm recognized</text><text class="soft" x="750" y="118">Stronger oversight</text><text class="soft" x="750" y="138">and monitoring</text></g></svg></div><div class="case-banner"><strong>Regulatory legacy:</strong> stronger pre-approval evidence, pregnancy precautions, systematic adverse-reaction reporting and international collaboration.</div>
+<div class="panel">Lesson: pre-market assumptions of safety are not enough. Pregnancy exposure, vulnerable populations, systematic reporting, and independent evaluation matter.</div>
+<p class="source">Sources: <a href="https://www.who.int/teams/regulation-prequalification/regulation-and-safety/pharmacovigilance/networks/pidm" target="_blank">WHO PIDM</a> · <a href="https://health.ec.europa.eu/medicinal-products/eu-pharmaceutical-legal-framework/history-eu-pharmaceutical-policy_en" target="_blank">European Commission: regulatory history</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و30 ثانية. اعرض الحالة باحترام ودون صور صادمة. الثاليدوميد مثال تاريخي على أن المخاطر الخاصة بالحمل قد لا تُكتشف في التجارب المعتادة. أدت الأزمة إلى ضغط دولي من أجل جمع منهجي للمعلومات وتطوير أنظمة أقوى لتقييم الأدوية ومراقبتها. تجنب اختزال التطور التنظيمي في سبب واحد؛ لكنها كانت نقطة تحول محورية.</aside>
+</section>
+<section class="scene case-scene case-vioxx" style="--scene:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">09 · REAL-WORLD CASE 2</p><h2>Rofecoxib (Vioxx): cardiovascular risk</h2>
+<div class="case-art vioxx-art" role="img" aria-label="Cardiovascular risk illustration with heart pulse and evidence-to-action path">
+<svg viewBox="0 0 1000 190" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="vioxxGlow"><stop stop-color="#ffb1a7"/><stop offset="1" stop-color="#ff6e72"/></linearGradient></defs>
+<path class="ecg-base" d="M20 108H240L280 108L310 54L345 150L382 87L410 108H980"/>
+<path class="ecg-run" d="M20 108H240L280 108L310 54L345 150L382 87L410 108H980"/>
+<g class="heart-mark" transform="translate(470 20)"><path d="M55 130C32 108 0 82 0 47C0 3 55 -8 82 27C109 -8 164 3 164 47C164 82 132 108 109 130L82 154Z"/><path class="heart-line" d="M20 76H52L67 52L84 103L101 69L115 76H145"/></g>
+<g class="risk-label"><rect x="730" y="32" width="220" height="42" rx="21"/><text x="840" y="59">LONG-TERM CV RISK</text><rect x="730" y="91" width="220" height="42" rx="21"/><text x="840" y="118">BENEFIT–RISK REVIEW</text></g>
+</svg><div class="art-caption"><b>Evidence changed the decision</b><span>Long-term randomized-trial findings informed the regulatory benefit–risk assessment.</span></div></div>
+<div class="flow"><span class="step">Long-term trial (APPROVe)</span><span class="arrow">→</span><span class="step">Higher risk of confirmed thrombotic CV events</span><span class="arrow">→</span><span class="step">Worldwide withdrawal · 30 Sep 2004</span></div>
+<div class="panel"><div class="visual-card"><p class="visual-title">Evidence-to-action sequence · rofecoxib</p><svg class="viz" viewBox="0 0 950 190" role="img" aria-label="Rofecoxib case sequence from long-term randomized trial to withdrawal"><path class="line" d="M210 83H365M580 83H735"/><rect class="node" x="20" y="35" width="190" height="95" rx="14"/><rect class="node-accent" x="365" y="35" width="215" height="95" rx="14"/><rect class="node" x="735" y="35" width="195" height="95" rx="14"/><g text-anchor="middle"><text x="115" y="69">APPROVe</text><text class="soft" x="115" y="94">Long-term trial</text><text x="472" y="69">CV risk finding</text><text class="soft" x="472" y="94">Thrombotic events</text><text x="832" y="69">Withdrawal</text><text class="soft" x="832" y="94">30 Sep 2004</text></g><text x="287" y="64" class="soft" text-anchor="middle">trial evidence</text><text x="657" y="64" class="soft" text-anchor="middle">benefit–risk review</text></svg></div><p class="visual-caption">The key teaching point: the withdrawal was linked to long-term randomized-trial findings and subsequent regulatory assessment—not spontaneous reports alone.</p>
+<div class="panel">The case illustrates why long-term outcomes and continued benefit–risk reassessment matter—even after a medicine has been authorized and widely used.</div>
+<p class="source">Sources: <a href="https://www.ema.europa.eu/en/news/european-medicines-agency-statement-following-withdrawal-vioxx-rofecoxib" target="_blank">EMA statement (2004)</a> · <a href="https://www.sec.gov/Archives/edgar/data/64978/000129993304000969/exhibit1.htm" target="_blank">APPROVe withdrawal announcement</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و30 ثانية. اشرح أن قرار سحب روفيكوكسيب ارتبط ببيانات تجربة APPROVe طويلة الأمد التي أظهرت زيادة في أحداث قلبية وعائية خثرية مؤكدة مقارنة بالدواء الوهمي بعد فترة من العلاج. لا تقل إن البلاغات التلقائية وحدها سببت السحب؛ الدليل الحاسم هنا كان بيانات تجربة عشوائية طويلة الأمد، ثم جاءت مراجعات الجهات التنظيمية وتقييم الفئة الدوائية.</aside>
+</section>
+<section class="scene case-scene case-librax" style="--scene:url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&fm=jpg&q=65&w=1200')">
+<p class="kicker">10 · LIBRAX UNDER THE MICROSCOPE</p><h2>One capsule, two mechanisms, distinct risks</h2>
+<div class="case-art librax-art" role="img" aria-label="Two-part capsule connected to central nervous system and gastrointestinal pathways">
+<svg viewBox="0 0 1000 190" xmlns="http://www.w3.org/2000/svg">
+<path class="connector" d="M500 95C390 95 340 44 220 44M500 95C610 95 660 44 780 44M500 95C390 95 340 150 220 150M500 95C610 95 660 150 780 150"/>
+<g class="capsule" transform="translate(420 43) rotate(-18 80 48)"><rect x="0" y="0" width="160" height="92" rx="46"/><path d="M80 0V92"/></g>
+<g class="path-node brain" transform="translate(95 13)"><circle cx="55" cy="31" r="29"/><path d="M40 31C34 17 51 9 58 20C70 12 81 27 70 36C76 49 56 57 50 45C39 49 31 39 40 31Z"/><text x="55" y="88">CNS</text></g>
+<g class="path-node gut" transform="translate(735 13)"><circle cx="55" cy="31" r="29"/><path d="M43 15C29 29 48 31 39 43C31 55 51 58 57 47C62 36 75 44 73 28C71 15 56 13 53 25C51 32 42 28 43 15Z"/><text x="55" y="88">GUT</text></g>
+<g class="risk-pill" transform="translate(95 122)"><rect width="250" height="38" rx="19"/><text x="125" y="25">Sedation · dependence</text></g>
+<g class="risk-pill" transform="translate(655 122)"><rect width="250" height="38" rx="19"/><text x="125" y="25">Anticholinergic burden</text></g>
+</svg><div class="art-caption"><b>One combination · two pathways</b><span>Chlordiazepoxide affects the CNS; clidinium adds antimuscarinic effects. Risks can accumulate in older adults.</span></div></div>
+<div class="cols">
+<div class="tile"><b>Chlordiazepoxide</b><br>Benzodiazepine: enhances GABA-A signalling in the CNS; may reduce anxiety but causes sedation and can lead to misuse, physical dependence and withdrawal.</div>
+<div class="tile"><b>Clidinium bromide</b><br>Anticholinergic / antimuscarinic: reduces gastrointestinal smooth-muscle activity and secretions; may cause dry mouth, blurred vision, constipation and urinary difficulty.</div>
+</div>
+<div class="visual-card"><p class="visual-title">The safety balance</p><div class="data-chips"><span class="data-chip">Sedation</span><span class="data-chip">Memory / confusion concerns</span><span class="data-chip">Dependence & withdrawal</span><span class="data-chip">Anticholinergic burden</span><span class="data-chip">Falls in older adults</span></div></div>
+<div class="case-banner"><strong>Older adults:</strong> the 2023 AGS Beers Criteria list clidinium–chlordiazepoxide among drugs with strong anticholinergic properties. Minimize cumulative anticholinergic exposure.</div>
+<p class="small">Do not claim Librax inevitably causes dementia. Risk depends on dose, duration, age, comorbidities and other medicines. Do not stop long-term benzodiazepines abruptly; dose reduction requires a supervised taper.</p>
+<p class="source">DailyMed LIBRAX label (updated 2023): <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f99ebf66-f207-4a97-9666-4da1d72b061c" target="_blank">official label</a> · AGS Beers Criteria 2023: <a href="https://doi.org/10.1111/jgs.18372" target="_blank">DOI</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و20 ثانية. اشرح أن ليبراكس ليس مركبًا ذا آلية واحدة: كل كبسولة تحتوي على Chlordiazepoxide وهو بنزوديازيبين يؤثر في الجهاز العصبي المركزي عبر تعزيز تأثير GABA-A، وClidinium وهو مضاد مسكاريني يقلل التقلصات والإفرازات الهضمية. لذلك يجمع بين النعاس واحتمال إساءة الاستخدام والاعتماد والانسحاب من جهة، والعبء المضاد للكولين مثل جفاف الفم وتشوش الرؤية والإمساك وصعوبة التبول من جهة أخرى. النشرة الرسمية تحذر من الاعتماد والانسحاب، كما أن كبار السن أكثر عرضة للنعاس والترنح والارتباك. تصنف معايير Beers التركيبة ضمن الأدوية ذات الخصائص المضادة للكولين القوية. لا تقل إن الدواء يسبب الخرف حتمًا؛ تحدث عن المخاطر المعرفية والارتباك وتراكم العبء الدوائي. لا يُوقف الاستخدام الطويل فجأة، بل بخطة خفض تدريجي يشرف عليها الطبيب.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&fm=jpg&q=65&w=1200')">
+<p class="kicker">11 · POST-MARKETING EVIDENCE</p><h2>New medicines, continuing questions: Mounjaro & omeprazole</h2>
+<div class="cols">
+<div class="tile"><b>Tirzepatide (Mounjaro)</b><br>Two 2024 database analyses used EudraVigilance and FAERS. GI events were prominent; reports also prompted evaluation of pancreato-biliary, retinal and other event categories.</div>
+<div class="tile"><b>Omeprazole / PPIs</b><br>A 2024 review discusses associations reported with prolonged PPI use, including hypomagnesemia, kidney outcomes, infections and fractures.</div>
+</div>
+<div class="callout-row">
+<div class="callout"><b>2,102</b>individual case safety reports in the EudraVigilance tirzepatide analysis.</div>
+<div class="callout"><b>5,774</b>reported adverse-event terms—not confirmed patients or proven causal reactions.</div>
+<div class="callout"><b>Interpret carefully</b>Reporting ratios and observational associations are not incidence rates or proof of causation.</div>
+</div>
+<div class="panel">The current Mounjaro label includes postmarketing reports such as pancreatitis, severe gastrointestinal reactions, hypersensitivity and volume-depletion kidney injury. Voluntary reports have uncertain frequency and cannot always establish causality.</div>
+<p class="source">Tirzepatide: <a href="https://doi.org/10.1016/j.cegh.2024.101805" target="_blank">EudraVigilance study</a> · <a href="https://doi.org/10.1007/s40618-024-02441-z" target="_blank">FAERS study</a> · <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d2d7da5d-ad07-4228-955f-c7e355c8cc0" target="_blank">Mounjaro label</a> · Omeprazole/PPI review: <a href="https://doi.org/10.1016/j.lmd.2024.100027" target="_blank">DOI</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و25 ثانية. استخدم Mounjaro مثالًا على اليقظة بعد التسويق. تحليل EudraVigilance لعام 2024 شمل 2102 بلاغ حالة فردية و5774 مصطلحًا لحدث ضار؛ كانت اضطرابات الجهاز الهضمي الأكثر ورودًا. لا تخلط بين عدد البلاغات وعدد المرضى المؤكدين، ولا تعتبرها إثباتًا للسببية. دراسة FAERS حللت عدم التناسب في الإبلاغ عن بعض الأحداث؛ ومقاييس مثل ROR ليست نسب خطر سريرية. النشرة الرسمية الحالية تسرد بلاغات ما بعد التسويق، لكنها تؤكد أن التكرار والسببية لا يمكن تقديرهما دائمًا من البلاغات الطوعية. ثم انتقل إلى Omeprazole: مراجعة مثبطات مضخة البروتون تناقش ارتباطات محتملة مع الاستعمال الطويل مثل نقص المغنيسيوم ومشكلات الكلى والعدوى والكسور. قل إنها ارتباطات في الأدبيات وليست جميعها آثارًا سببية مثبتة للدواء. الرسالة العملية هي إعادة تقييم الحاجة للعلاج طويل الأمد بشكل فردي، لا تخويف المرضى أو إيقاف العلاج دون تقييم.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1766297247924-6638d54e7c89?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">12 · MODERN SURVEILLANCE</p><h2>FDA Sentinel: learning from real-world data</h2>
+<div class="cols"><div class="tile"><div class="metric">2008</div>FDA launched the Sentinel Initiative.</div><div class="tile"><div class="metric">Active</div>Uses distributed healthcare data to monitor medical-product safety.</div></div>
+<div class="visual-card"><p class="visual-title">Distributed active surveillance</p><svg class="viz" viewBox="0 0 900 220" role="img" aria-label="Sentinel distributed data network: data partners analyze local health records and return results"><rect class="node-accent" x="350" y="12" width="200" height="58" rx="13"/><text x="450" y="47" text-anchor="middle">Safety question</text><path class="line" d="M450 70V100M150 100H750M150 100V128M350 100V128M550 100V128M750 100V128"/><g><rect class="node" x="55" y="128" width="190" height="70" rx="12"/><rect class="node" x="255" y="128" width="190" height="70" rx="12"/><rect class="node" x="455" y="128" width="190" height="70" rx="12"/><rect class="node" x="655" y="128" width="190" height="70" rx="12"/></g><g text-anchor="middle"><text x="150" y="157">Partner A</text><text class="soft" x="150" y="180">Local analysis</text><text x="350" y="157">Partner B</text><text class="soft" x="350" y="180">Local analysis</text><text x="550" y="157">Partner C</text><text class="soft" x="550" y="180">Local analysis</text><text x="750" y="157">Partner D</text><text class="soft" x="750" y="180">Local analysis</text></g></svg><p class="visual-caption">Conceptual view: distributed analysis can reduce the need to pool identifiable patient-level records centrally; governance and privacy safeguards remain essential.</p></div>
+<p class="sub">Sentinel complements spontaneous reporting; it does not replace clinical judgment or other evidence sources.</p>
+<p class="source"><a href="https://www.fda.gov/safety/fdas-sentinel-initiative/fdas-sentinel-initiative-background" target="_blank">FDA Sentinel background</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و15 ثانية. Sentinel مثال على المراقبة النشطة؛ فهو يستفيد من قواعد بيانات رعاية صحية متعددة لتحليل أنماط التعرض والنتائج. وضّح الفرق بين اكتشاف إشارة وبين إثبات علاقة سببية. كما أن البيانات الواقعية تتطلب تعريفات دقيقة للنتائج وضبط العوامل المربكة وجودة البيانات.</aside>
+</section>
+<section class="scene case-scene case-cadd" style="--scene:url('https://images.unsplash.com/photo-1656331797721-b593b8f00297?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">13 · THE COMPUTATIONAL DIMENSION</p><h2>What is CADD?</h2>
+<div class="case-art cadd-art" role="img" aria-label="Three-dimensional-inspired molecular model approaching a protein binding pocket with computational analysis">
+<div class="protein-shell"><span class="pocket"></span><span class="protein-ridge ridge-a"></span><span class="protein-ridge ridge-b"></span><span class="protein-ridge ridge-c"></span></div>
+<svg class="molecule-model" viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg">
+<g class="bonds"><path d="M90 100L160 54L235 92L305 48L380 93L445 54M160 54L170 137L235 92L300 145L380 93"/></g>
+<g class="atoms"><circle cx="90" cy="100" r="16"/><circle cx="160" cy="54" r="13"/><circle cx="235" cy="92" r="19"/><circle cx="305" cy="48" r="13"/><circle cx="380" cy="93" r="17"/><circle cx="445" cy="54" r="12"/><circle cx="170" cy="137" r="11"/><circle cx="300" cy="145" r="12"/></g>
+</svg>
+<div class="cadd-label label-target">BIOLOGICAL TARGET</div><div class="cadd-label label-dock">DOCKING POSE</div><div class="cadd-label label-test">EXPERIMENTAL TEST</div>
+<div class="art-caption"><b>From molecular model to testable hypothesis</b><span>Structure-based and ligand-based methods help prioritize candidates; laboratory validation remains essential.</span></div></div>
+<p class="sub"><b>Computer-Aided Drug Design</b> uses computational methods to support the discovery and optimization of candidate molecules.</p>
+<div class="cols"><div class="tile"><b>Structure-based design</b><br>Uses 3D information about a biological target, for example molecular docking.</div><div class="tile"><b>Ligand-based design</b><br>Learns from known active molecules, for example similarity searching and QSAR.</div></div>
+<div class="data-chips"><span class="data-chip">Target structure</span><span class="data-chip">Binding pocket</span><span class="data-chip">Docking pose</span><span class="data-chip">Experimental validation</span></div>
+<svg class="viz" viewBox="0 0 900 225" role="img" aria-label="Two complementary CADD approaches: structure-based and ligand-based design"><path class="line" d="M450 52 V78 M225 78 H675 M225 78 V104 M675 78 V104"/><rect class="node-accent" x="335" y="12" width="230" height="42" rx="12"/><rect class="node" x="65" y="104" width="320" height="94" rx="14"/><rect class="node" x="515" y="104" width="320" height="94" rx="14"/><g text-anchor="middle"><text x="450" y="39">CADD</text><text x="225" y="137">Structure-based</text><text class="soft" x="225" y="163">3D target structure</text><text class="soft" x="225" y="184">Docking · binding-site analysis</text><text x="675" y="137">Ligand-based</text><text class="soft" x="675" y="163">Known active molecules</text><text class="soft" x="675" y="184">Similarity · QSAR models</text></g><circle class="dot" cx="450" cy="78" r="6"/></svg><p class="diagram-note">Different inputs, complementary computational strategies; both require experimental testing.</p>
+<p class="source">Reviews: <a href="https://www.sciencedirect.com/org/science/article/pii/S1470875222001337" target="_blank">CADD and AI (2022, open access)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3880464/" target="_blank">Computational Methods in Drug Discovery</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و15 ثانية. اشرح أن CADD لا يعني برنامجًا واحدًا. التصميم المعتمد على البنية يستفيد من شكل الهدف الحيوي وتفاعله مع الجزيئات. أما التصميم المعتمد على الليغاند فيستفيد من مركبات معروفة ونماذج تربط البنية بالنشاط. الهدف غالبًا تسريع ترتيب المرشحين وتحسينهم قبل الاختبار المعملي.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1748281296151-b3209b37e1cb?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">14 · CADD AND SAFETY</p><h2>How can computation support safer design?</h2>
+<div class="flow"><span class="step">Molecular structure</span><span class="arrow">→</span><span class="step">Target / off-target analysis</span><span class="arrow">→</span><span class="step">ADMET & toxicity models</span><span class="arrow">→</span><span class="step">Prioritize candidates</span></div>
+<div class="panel"><b>ADMET</b> = Absorption, Distribution, Metabolism, Excretion and Toxicity. In-silico predictions can flag hypotheses for testing; they do not certify a molecule as safe.</div>
+<svg class="viz" viewBox="0 0 900 155" role="img" aria-label="ADMET properties: absorption, distribution, metabolism, excretion, and toxicity"><g text-anchor="middle"><rect class="node" x="12" y="18" width="160" height="105" rx="13"/><rect class="node" x="190" y="18" width="160" height="105" rx="13"/><rect class="node" x="368" y="18" width="160" height="105" rx="13"/><rect class="node" x="546" y="18" width="160" height="105" rx="13"/><rect class="node-accent" x="724" y="18" width="160" height="105" rx="13"/><text x="92" y="57">A</text><text x="270" y="57">D</text><text x="448" y="57">M</text><text x="626" y="57">E</text><text x="804" y="57">T</text><text class="soft" x="92" y="88">Absorption</text><text class="soft" x="270" y="88">Distribution</text><text class="soft" x="448" y="88">Metabolism</text><text class="soft" x="626" y="88">Excretion</text><text class="soft" x="804" y="88">Toxicity</text></g><circle class="dot" cx="804" cy="12" r="5"/></svg><p class="diagram-note">ADMET predictions prioritize questions for testing; they do not establish clinical safety.</p><div class="callout-row"><div class="callout"><b>Absorption</b>Will the compound cross biological barriers?</div><div class="callout"><b>Distribution</b>Where might it travel in the body?</div><div class="callout"><b>Metabolism</b>How might enzymes transform it?</div></div><div class="callout-row"><div class="callout"><b>Excretion</b>How might it leave the body?</div><div class="callout"><b>Toxicity</b>What safety liabilities need testing?</div><div class="callout"><b>Decision</b>Prioritize experiments—not declare safety.</div></div>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و30 ثانية. اربط التصميم بالسلامة: يمكن فحص احتمالات التفاعل مع أهداف غير مقصودة، وتقدير خصائص الامتصاص والتوزيع والاستقلاب والإطراح والسمية. هذه التنبؤات تساعد في ترتيب المركبات أو استبعاد مرشحين مبكرًا، لكنها تعتمد على بيانات النماذج وجودتها ولا تغني عن التجارب المخبرية والحيوانية والسريرية حسب المتطلبات.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1766297247924-6638d54e7c89?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">15 · CONNECTING THE TWO FIELDS</p><h2>A complementary safety loop</h2>
+<div class="flow"><span class="step">CADD hypothesis</span><span class="arrow">→</span><span class="step">Lab & preclinical testing</span><span class="arrow">→</span><span class="step">Clinical development</span><span class="arrow">→</span><span class="step">Real-world monitoring</span></div>
+<div class="flow"><span class="step">Safety signal</span><span class="arrow">→</span><span class="step">Mechanistic investigation</span><span class="arrow">→</span><span class="step">Model refinement / new design</span></div>
+<svg class="viz" viewBox="0 0 900 230" role="img" aria-label="Conceptual feedback loop linking CADD, laboratory and clinical testing, real-world monitoring, and mechanistic learning"><defs><marker id="loopArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#087e8b" stroke-width="1.5"/></marker></defs><path class="line" marker-end="url(#loopArrow)" d="M235 65 H365 M535 65 H665 M750 105 V165 H535 M365 165 H235 M150 135 V105"/><rect class="node-accent" x="65" y="35" width="170" height="70" rx="13"/><rect class="node" x="365" y="35" width="170" height="70" rx="13"/><rect class="node" x="665" y="35" width="170" height="70" rx="13"/><rect class="node" x="365" y="135" width="170" height="65" rx="13"/><g text-anchor="middle"><text x="150" y="76">CADD</text><text x="450" y="65">Lab & clinical</text><text x="450" y="87" class="soft">validation</text><text x="750" y="65">Real-world</text><text x="750" y="87" class="soft">monitoring</text><text x="450" y="163">Mechanistic</text><text x="450" y="185" class="soft">learning</text></g><circle class="dot" cx="150" cy="22" r="6"/></svg><p class="diagram-note">A proposed research feedback concept—not a universally deployed automated system.</p>
+<p class="small">Conceptual integration: an opportunity for cross-disciplinary research—not an established automated pipeline.</p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و15 ثانية. هذه شريحة مفاهيمية وليست ادعاء بأن هناك نظامًا موحدًا يعمل آليًا. اشرح دورة التعلم: قد تثير إشارة سلامة سؤالًا عن آلية جزيئية أو هدف غير مقصود، ويمكن استخدام الأدوات الحاسوبية لتوليد فرضيات، ثم اختبارها تجريبيًا. والنتائج اللاحقة تعود لتحسين النماذج وتصميم الأدوية.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1758691461957-474a7686e388?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">16 · CRITICAL APPRAISAL</p><h2>What computation cannot tell us alone</h2>
+<ul><li>Predictions depend on training data and model assumptions.</li><li>Biology is dynamic; simplified models may miss context.</li><li>Bias, missing data, and confounding affect real-world evidence.</li><li>Clinical relevance requires experimental and human evidence.</li><li>Explainability, reproducibility, privacy, and regulation matter.</li></ul>
+<div class="visual-card"><p class="visual-title">From prediction to trustworthy evidence</p><svg class="viz" viewBox="0 0 900 190" role="img" aria-label="Validation ladder from computational prediction through laboratory and clinical evidence"><path class="line" d="M450 35V65M450 95V125"/><rect class="node" x="245" y="8" width="410" height="48" rx="12"/><rect class="node-accent" x="245" y="68" width="410" height="48" rx="12"/><rect class="node" x="245" y="128" width="410" height="48" rx="12"/><g text-anchor="middle"><text x="450" y="38">In-silico prediction</text><text x="450" y="98">Laboratory / preclinical validation</text><text x="450" y="158">Clinical evidence & post-market learning</text></g></svg></div><div class="callout-row"><div class="callout"><b>Model risk</b>Training data may not represent new molecules or populations.</div><div class="callout"><b>Evidence risk</b>Confounding, missingness and misclassification affect real-world analyses.</div><div class="callout"><b>Governance</b>Reproducibility, explainability, privacy and regulation are required.</div></div>
+
+<p class="source">CADD limitations review: <a href="https://pubmed.ncbi.nlm.nih.gov/40175052/" target="_blank">Sur & Nimesh (2025)</a></p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة و15 ثانية. شدد على أن النموذج قد يعطي تنبؤًا جيدًا ضمن بيانات التدريب لكنه يفشل في مركبات أو مجموعات جديدة. وفي بيانات العالم الحقيقي قد تظهر عوامل مربكة أو أخطاء ترميز. لذلك نحتاج تحققًا خارجيًا، وتكرارًا، وتجارب مناسبة، وشفافية في حدود النموذج.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">17 · TAKE-HOME MESSAGES</p><h2>Towards a safer future</h2>
+<div class="cols"><div class="tile"><b>Pharmacovigilance</b><br>Detects, evaluates, and helps prevent harm during real-world use.</div><div class="tile"><b>CADD</b><br>Can help prioritize and optimize candidate molecules before clinical use.</div></div>
+<div class="visual-card"><p class="visual-title">Two complementary disciplines · one patient-safety goal</p><svg class="viz" viewBox="0 0 900 185" role="img" aria-label="Pharmacovigilance and CADD converge on safer medicines"><circle cx="350" cy="88" r="76" fill="#dcefeb" stroke="#5a9e9c" stroke-width="3"/><circle cx="550" cy="88" r="76" fill="#e8f0f7" stroke="#729db5" stroke-width="3"/><g text-anchor="middle"><text x="305" y="82">CADD</text><text class="soft" x="305" y="106">Earlier hypotheses</text><text x="595" y="82">PV</text><text class="soft" x="595" y="106">Real-world learning</text><text x="450" y="92">Safer</text><text x="450" y="114" class="soft">medicines</text></g></svg></div>
+<p class="sub">The strongest safety strategy combines sound science, quality data, human expertise, regulatory oversight, and continuous learning.</p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">المدة: دقيقة. لخّص: اليقظة الدوائية تحمي المرضى عبر التعلم من الاستخدام الواقعي. CADD يمكن أن يدعم مراحل الاكتشاف والتطوير عبر التنبؤات الحاسوبية. لا أحد منهما كافٍ وحده؛ المستقبل الأكثر أمانًا يحتاج تكاملًا وتحققًا ومشاركة بين التخصصات.</aside>
+</section>
+<section class="scene" style="--scene:url('https://images.unsplash.com/photo-1656331797721-b593b8f00297?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=1400')">
+<p class="kicker">18 · REFERENCES</p><h2>Selected authoritative sources</h2>
+<ul class="small">
+<li><a href="https://www.who.int/teams/regulation-prequalification/regulation-and-safety/Pharmacovigilance" target="_blank">WHO — Pharmacovigilance: definition and overview.</a></li>
+<li><a href="https://www.who.int/teams/regulation-prequalification/regulation-and-safety/pharmacovigilance/networks/pidm" target="_blank">WHO — Programme for International Drug Monitoring.</a></li>
+<li><a href="https://ich.org/guidelines/e2e/" target="_blank">ICH — E2E: Pharmacovigilance Planning (2004).</a></li>
+<li><a href="https://www.ema.europa.eu/en/news/european-medicines-agency-statement-following-withdrawal-vioxx-rofecoxib" target="_blank">EMA — Statement following withdrawal of Vioxx (2004).</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/64978/000129993304000969/exhibit1.htm" target="_blank">APPROVe / SEC — Vioxx withdrawal announcement.</a></li>
+<li><a href="https://www.fda.gov/safety/fdas-sentinel-initiative/fdas-sentinel-initiative-background" target="_blank">FDA — Sentinel Initiative background.</a></li>
+<li><a href="https://www.fda.gov/science-research/science-and-research-special-topics/real-world-evidence" target="_blank">FDA — Real-World Evidence.</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S2667318521000052" target="_blank">Signal detection review (2021, open access).</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S0165614721001784" target="_blank">Safety of medicines and vaccines (2021, open access).</a></li>
+<li><a href="https://www.sciencedirect.com/org/science/article/pii/S1470875222001337" target="_blank">Lee et al. — Big data and AI for CADD (2022).</a></li>
+<li><a href="https://doi.org/10.1016/j.aichem.2023.100011" target="_blank">Yang &amp; Kar — AI/ML in ADR and toxicity detection (2023).</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/40175052/" target="_blank">Sur &amp; Nimesh — CADD limitations (2025).</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/34369584/" target="_blank">Atia et al. — Pharmacovigilance among pharmacists in Libya (2021).</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f99ebf66-f207-4a97-9666-4da1d72b061c" target="_blank">DailyMed — Librax official label.</a></li>
+<li><a href="https://doi.org/10.1111/jgs.18372" target="_blank">AGS Beers Criteria (2023).</a></li>
+<li><a href="https://doi.org/10.1016/j.cegh.2024.101805" target="_blank">Khurana et al. — Tirzepatide EudraVigilance analysis (2024).</a></li>
+<li><a href="https://doi.org/10.1007/s40618-024-02441-z" target="_blank">Caruso et al. — Tirzepatide FAERS analysis (2024).</a></li>
+<li><a href="https://doi.org/10.1016/j.lmd.2024.100027" target="_blank">Mir et al. — Long-term PPI review (2024).</a></li>
+<li><a href="https://doi.org/10.1017/mdh.2023.27" target="_blank">History of thalidomide in India (2023).</a></li>
+</ul>
+<p class="source">Full links and evidence notes: see research/references.md in the Sajeda repository.</p>
+<p class="notes-hint">Presenter view: press S for Arabic speaker notes</p><aside class="notes">اختم بالشكر والأسئلة. إذا سُئلت عن المراجع، وضّح أن المصادر الرسمية استُخدمت للتعريفات والإجراءات التنظيمية، وأن مراجعات CADD استُخدمت لشرح الأساليب والقيود.</aside>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:"c/t",controls:true,progress:true,center:false,transition:"fade",backgroundTransition:"fade",width:"100%",height:"100%",margin:.02,minScale:1,maxScale:1,plugins:[RevealNotes]});</script>
+
+<script>
+(function(){
+ const scenes = {
+  3:{label:"PATIENT · CLINICIAN · SAFETY TEAM",svg:`<svg viewBox="0 0 900 150" role="img" aria-label="Patient, healthcare professional and safety team connected through pharmacovigilance"><path class="v3-line" d="M160 80H370M530 80H740"/><circle class="v3-patient" cx="125" cy="54" r="18"/><path class="v3-patient" d="M90 122Q93 80 125 80Q157 80 160 122Z"/><circle class="v3-person" cx="450" cy="50" r="18"/><path class="v3-person" d="M410 122Q414 78 450 78Q486 78 490 122Z"/><circle class="v3-node" cx="775" cy="55" r="20"/><path class="v3-node" d="M740 122Q744 82 775 82Q806 82 810 122Z"/><text x="125" y="145" text-anchor="middle">PATIENT</text><text x="450" y="145" text-anchor="middle">CLINICIAN</text><text x="775" y="145" text-anchor="middle">SAFETY TEAM</text><circle class="v3-hot" cx="370" cy="80" r="7"/><circle class="v3-hot" cx="530" cy="80" r="7"/></svg>`},
+  4:{label:"FROM REPORT TO REGULATORY ACTION",svg:`<svg viewBox="0 0 900 150" role="img" aria-label="Adverse event report moves through validation, signal assessment and regulatory action"><path class="v3-line" d="M130 75H770"/><g><rect class="v3-node" x="65" y="42" width="145" height="62" rx="13"/><rect class="v3-node" x="275" y="42" width="145" height="62" rx="13"/><rect class="v3-node" x="485" y="42" width="145" height="62" rx="13"/><rect class="v3-node" x="695" y="42" width="145" height="62" rx="13"/></g><g text-anchor="middle"><text x="137" y="68">REPORT</text><text class="v3-sub" x="137" y="88">case details</text><text x="347" y="68">VALIDATE</text><text class="v3-sub" x="347" y="88">quality check</text><text x="557" y="68">ASSESS</text><text class="v3-sub" x="557" y="88">signal review</text><text x="767" y="68">ACT</text><text class="v3-sub" x="767" y="88">risk minimisation</text></g><circle class="v3-hot" cx="240" cy="75" r="7"/><circle class="v3-hot" cx="450" cy="75" r="7"/><circle class="v3-hot" cx="660" cy="75" r="7"/></svg>`},
+  5:{label:"CONTINUOUS SAFETY LEARNING",svg:`<svg viewBox="0 0 900 150" role="img" aria-label="Continuous pharmacovigilance cycle"><defs><marker id="v3Arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#72d9cf" stroke-width="1.5"/></marker></defs><path class="v3-line" marker-end="url(#v3Arr)" d="M450 23C660 12 790 50 760 92C720 142 550 137 450 125C260 145 100 113 135 62C160 25 300 10 450 23Z"/><circle class="v3-node" cx="450" cy="22" r="23"/><circle class="v3-node" cx="760" cy="78" r="23"/><circle class="v3-node" cx="450" cy="126" r="23"/><circle class="v3-node" cx="140" cy="78" r="23"/><circle class="v3-hot" cx="450" cy="22" r="8"/><g text-anchor="middle"><text x="450" y="62">DETECT</text><text x="760" y="120">ASSESS</text><text x="450" y="147">PREVENT</text><text x="140" y="120">COMMUNICATE</text></g></svg>`},
+  7:{label:"LOCAL CAPACITY · REPORTING · FEEDBACK",svg:`<svg viewBox="0 0 900 150" role="img" aria-label="Strengthening pharmacovigilance capacity through training, reporting pathways and feedback"><path class="v3-line" d="M150 92H750M450 24V92"/><rect class="v3-node" x="80" y="52" width="180" height="60" rx="12"/><rect class="v3-node" x="360" y="52" width="180" height="60" rx="12"/><rect class="v3-node" x="640" y="52" width="180" height="60" rx="12"/><g text-anchor="middle"><text x="170" y="78">TRAINING</text><text class="v3-sub" x="170" y="98">skills & awareness</text><text x="450" y="78">REPORTING</text><text class="v3-sub" x="450" y="98">clear pathways</text><text x="730" y="78">FEEDBACK</text><text class="v3-sub" x="730" y="98">close the loop</text></g><circle class="v3-hot" cx="450" cy="24" r="9"/></svg>`},
+  12:{label:"REAL-WORLD DATA · ACTIVE SURVEILLANCE",svg:`<svg viewBox="0 0 900 150" role="img" aria-label="Multiple healthcare data sources contribute to real-world safety surveillance"><g stroke="#72d9cf" stroke-width="3" fill="none"><path class="v3-line" d="M145 35L450 75L755 35M145 115L450 75L755 115"/></g><g><rect class="v3-node" x="55" y="12" width="180" height="45" rx="10"/><rect class="v3-node" x="55" y="92" width="180" height="45" rx="10"/><rect class="v3-node" x="665" y="12" width="180" height="45" rx="10"/><rect class="v3-node" x="665" y="92" width="180" height="45" rx="10"/><circle class="v3-hot" cx="450" cy="75" r="24"/></g><g text-anchor="middle"><text x="145" y="41">EHRs</text><text x="145" y="121">Claims</text><text x="755" y="41">Registries</text><text x="755" y="121">Labs</text><text x="450" y="80">SIGNAL</text></g></svg>`},
+  14:{label:"PREDICT · PRIORITISE · TEST",svg:`<svg viewBox="0 0 900 150" role="img" aria-label="Computational predictions are prioritised and then validated experimentally"><path class="v3-line" d="M170 78H730"/><circle class="v3-node" cx="160" cy="78" r="43"/><circle class="v3-node" cx="450" cy="78" r="43"/><circle class="v3-node" cx="740" cy="78" r="43"/><circle class="v3-hot" cx="160" cy="78" r="13"/><g text-anchor="middle"><text x="160" y="145">PREDICT</text><text x="450" y="145">PRIORITISE</text><text x="740" y="145">EXPERIMENT</text><text class="v3-sub" x="160" y="83">AI</text><text class="v3-sub" x="450" y="83">RANK</text><text class="v3-sub" x="740" y="83">LAB</text></g></svg>`},
+  15:{label:"EVIDENCE IS A TWO-WAY LEARNING LOOP",svg:`<svg viewBox="0 0 900 150" role="img" aria-label="CADD and pharmacovigilance inform each other through validated evidence"><path class="v3-line" d="M260 50C370 2 530 2 640 50M640 100C530 148 370 148 260 100"/><rect class="v3-node" x="95" y="42" width="170" height="62" rx="14"/><rect class="v3-node" x="635" y="42" width="170" height="62" rx="14"/><circle class="v3-hot" cx="450" cy="75" r="24"/><g text-anchor="middle"><text x="180" y="80">CADD</text><text x="720" y="80">PHARMACOVIGILANCE</text><text x="450" y="80">LEARN</text></g></svg>`},
+  16:{label:"PREDICTION ≠ PROOF OF SAFETY",svg:`<svg viewBox="0 0 900 150" role="img" aria-label="Evidence ladder from computational prediction to experimental validation and clinical evidence"><path class="v3-line" d="M450 25V125"/><rect class="v3-node" x="260" y="8" width="380" height="38" rx="10"/><rect class="v3-node" x="260" y="57" width="380" height="38" rx="10"/><rect class="v3-node" x="260" y="106" width="380" height="38" rx="10"/><g text-anchor="middle"><text x="450" y="33">COMPUTATIONAL PREDICTION</text><text x="450" y="82">EXPERIMENTAL VALIDATION</text><text x="450" y="131">CLINICAL EVIDENCE</text></g><circle class="v3-hot" cx="450" cy="25" r="7"/></svg>`}
+ };
+ function addScenes(){Object.keys(scenes).forEach(function(key){const s=Reveal.getSlides()[Number(key)];if(!s||s.querySelector(".v3-scene"))return;const d=scenes[key];const el=document.createElement("div");el.className="v3-scene";el.innerHTML='<span class="v3-caption">'+d.label+'</span>'+d.svg;const kicker=s.querySelector(".kicker");if(kicker) kicker.insertAdjacentElement("afterend",el);});}
+ if(Reveal.isReady()) addScenes(); else Reveal.on('ready',addScenes);
+})();
+</script>
+</body></html>
