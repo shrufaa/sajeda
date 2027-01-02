@@ -41,10 +41,40 @@ button:hover,button:focus-visible{background:#116b70;border-color:var(--teal);ou
 @media(max-width:800px){.slide{grid-template-columns:1fr .78fr;gap:16px;padding:24px 22px 92px}.visual{height:48vh;min-height:210px}.cards{gap:8px}.card{padding:11px}.list{gap:8px}.list li{padding:10px 12px 10px 34px}.list li:before{left:13px;top:16px}.controls{bottom:40px}.footer{bottom:20px}}
 @media(max-width:620px){.slide,.title-slide{grid-template-columns:1fr;align-content:center;gap:14px;padding:18px 18px 104px}.visual{height:22vh;min-height:130px;max-height:190px;border-radius:17px}.title-slide .visual{height:25vh}.content{max-width:none}h1{font-size:clamp(30px,9vw,48px);margin:12px 0}h2{font-size:clamp(26px,7.3vw,38px);margin:10px 0 12px}.lead{font-size:14px}.cards{margin-top:12px;gap:7px}.card{font-size:12px;padding:10px}.list{margin-top:12px;gap:7px}.list li{font-size:12px;padding:9px 10px 9px 30px}.list li:before{width:7px;height:7px;left:12px;top:14px}.eyebrow{font-size:9px;padding:6px 10px}.visual-label{bottom:10px;left:12px}.controls{left:18px;right:18px;bottom:39px;justify-content:center}.footer{left:18px;right:18px;bottom:17px;font-size:10px}button{padding:8px 11px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Cinematic visual language: continuous scene, layered light, and purposeful motion. */
+:root{--blue:#0B5FA5;--ice:#DCEFFA;--cyan:#58D7E7;--deep:#061727}
+.deck{background:radial-gradient(ellipse at 82% 16%,rgba(42,157,208,.24),transparent 36%),linear-gradient(135deg,#071c2d,#0b4166 62%,#071c2d)}
+.deck:before{content:"";position:absolute;inset:-20%;z-index:1;pointer-events:none;opacity:.22;background-image:radial-gradient(circle,rgba(154,232,255,.85) 1px,transparent 2px);background-size:72px 72px;animation:particleDrift 32s linear infinite}
+@keyframes particleDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-72px,72px,0)}}
+.slide:after{background:radial-gradient(ellipse at 78% 24%,rgba(57,204,224,.20),transparent 34%),linear-gradient(120deg,rgba(7,95,165,.14),transparent 58%,rgba(220,239,250,.07))}
+.slide.active .visual{animation:visualReveal .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes visualReveal{from{opacity:.3;transform:translateX(24px) scale(.965);filter:blur(5px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+.slide.active .visual:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.17) 48%,transparent 66%);transform:translateX(-120%);animation:scanPass 1.25s .25s ease-out both}
+@keyframes scanPass{to{transform:translateX(120%)}}
+.cards .card,.list li{position:relative;overflow:hidden}
+.cards .card:after,.list li:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(70,207,226,.16),transparent 75%);transform:translateX(-110%);transition:transform .6s}
+.cards .card:hover:after,.cards .card.selected:after,.list li:hover:after,.list li.selected:after{transform:translateX(110%)}
+.enter .cards>*,.enter .list>*{animation:staggerRise .62s cubic-bezier(.2,.8,.2,1) both}
+.enter .cards>*:nth-child(2),.enter .list>*:nth-child(2){animation-delay:.10s}
+.enter .cards>*:nth-child(3),.enter .list>*:nth-child(3){animation-delay:.20s}
+.enter .cards>*:nth-child(4),.enter .list>*:nth-child(4){animation-delay:.30s}
+@keyframes staggerRise{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cinematic-orbit{position:absolute;z-index:3;right:clamp(20px,4vw,64px);top:clamp(18px,4vh,48px);width:clamp(72px,9vw,126px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;pointer-events:none;opacity:.82;filter:drop-shadow(0 12px 25px rgba(0,0,0,.25));transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.cinematic-orbit:before,.cinematic-orbit:after{content:"";position:absolute;inset:0;border:1px solid rgba(111,226,241,.55);border-radius:50%;box-shadow:inset 0 0 25px rgba(65,198,222,.12),0 0 25px rgba(65,198,222,.12)}
+.cinematic-orbit:after{inset:12%;border-color:rgba(242,192,120,.65);transform:rotateX(68deg) rotateZ(28deg);animation:orbitSpin 10s linear infinite}
+@keyframes orbitSpin{to{transform:rotateX(68deg) rotateZ(388deg)}}
+.orbit-core{width:48%;height:48%;display:grid;place-items:center;border-radius:36% 64% 58% 42%;background:linear-gradient(145deg,rgba(220,239,250,.95),rgba(11,95,165,.82) 58%,rgba(8,42,66,.95));border:1px solid rgba(255,255,255,.7);box-shadow:inset -8px -10px 18px rgba(0,0,0,.25),inset 7px 7px 14px rgba(255,255,255,.35),0 0 28px rgba(68,207,231,.28);font-size:clamp(22px,3vw,40px);transform:rotate(-18deg);animation:coreFloat 4.5s ease-in-out infinite}
+@keyframes coreFloat{50%{transform:translateY(-8px) rotate(18deg) scale(1.06)}}
+.scene-caption{position:absolute;z-index:3;right:clamp(20px,4vw,64px);top:calc(clamp(18px,4vh,48px) + clamp(76px,9vw,130px));font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(221,244,250,.72);pointer-events:none}
+.slide.active .cinematic-orbit{transform:scale(1.08) rotate(8deg)}
+.controls{z-index:8}.footer{z-index:7}
+@media(max-width:620px){.cinematic-orbit{width:56px;right:13px;top:12px;opacity:.48}.scene-caption{display:none}.deck:before{background-size:48px 48px}.slide.active .visual:before{display:none}}
+@media(prefers-reduced-motion:reduce){.cinematic-orbit:after,.orbit-core,.deck:before{animation:none!important}}
 </style>
 </head>
 <body>
-<main class="deck" id="deck" aria-label="19-slide academic presentation">
+<main class="deck" id="deck" aria-label="19-slide academic presentation">\n<div class="cinematic-orbit" aria-hidden="true"><div class="orbit-core" id="orbitCore">✚</div></div><div class="scene-caption" id="sceneCaption">SAFETY IN MOTION</div>
 <section class="slide title-slide active" style="--photo:url('https://images.unsplash.com/photo-1656331797721-b593b8f00297?auto=format&fit=crop&w=1800&q=85')">
 <div class="content enter"><span class="eyebrow">PHARMACY · ACADEMIC PRESENTATION</span><h1>Pharmacovigilance in Practice</h1><p class="lead">Real-World Examples and the Role of CADD in a Safer Future</p></div>
 <div class="visual"><img src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=1200&q=85" alt="Pharmaceutical research in a laboratory"><div class="visual-label"><span></span>Patient safety · Drug research</div></div>
@@ -128,13 +158,13 @@ button:hover,button:focus-visible{background:#116b70;border-color:var(--teal);ou
 <div class="footer"><span>PHARMACOVIGILANCE IN PRACTICE</span><div class="progress"><span id="bar"></span></div><span>SAJEDA · MODIFICATION 1</span></div>
 </main>
 <script>
-(()=>{const slides=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),counter=document.getElementById('counter'),bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next'),pause=document.getElementById('pause');let index=0,paused=false;
-function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===index);if(i===index){const c=s.querySelector('.content');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter')}});counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1}
+(()=>{const slides=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),counter=document.getElementById('counter'),bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next'),pause=document.getElementById('pause');let index=0,paused=false;const sceneIcons=['✚','◉','✚','♡','⌁','▤','⚠','◈','◉','⌘','◌','⌁','▣','✚','◇','⚡','⬡','✧','✚'];const sceneNames=['Patient safety','Hidden shield','Safety principles','Patient care','Signal detection','Global reporting','Local practice','Historical lessons','Librax','Brain–gut axis','Safety profile','Safe use','Real-world evidence','Tirzepatide','Omeprazole','Safety cases','Molecular design','Risk prediction','Safer future'];const orbitCore=document.getElementById('orbitCore'),sceneCaption=document.getElementById('sceneCaption');
+function show(n){index=Math.max(0,Math.min(slides.length-1,n));orbitCore.textContent=sceneIcons[index]||'✚';sceneCaption.textContent=sceneNames[index]||'SAFETY IN MOTION';slides.forEach((s,i)=>{s.classList.toggle('active',i===index);if(i===index){const c=s.querySelector('.content');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter')}});counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1}
 function togglePause(){paused=!paused;deck.classList.toggle('paused',paused);pause.textContent=paused?'▶ Resume motion':'Ⅱ Pause motion';pause.setAttribute('aria-pressed',String(paused))}
 prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));pause.addEventListener('click',togglePause);
 document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)deck.requestFullscreen?.();else document.exitFullscreen?.()});
 document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}if(e.key.toLowerCase()==='p')togglePause()});
-document.querySelectorAll('.card,.list li').forEach(el=>{el.addEventListener('click',()=>el.classList.toggle('selected'));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.classList.toggle('selected')}})});
+document.querySelectorAll('.card,.list li').forEach(el=>{el.addEventListener('click',()=>{el.classList.toggle('selected');el.animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'})});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.classList.toggle('selected')}})});
 let touchX=0;deck.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)show(index+(dx<0?1:-1))},{passive:true});show(0);
 })();
 </script>
