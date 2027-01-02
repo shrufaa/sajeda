@@ -71,6 +71,31 @@ button:hover,button:focus-visible{background:#116b70;border-color:var(--teal);ou
 .controls{z-index:8}.footer{z-index:7}
 @media(max-width:620px){.cinematic-orbit{width:56px;right:13px;top:12px;opacity:.48}.scene-caption{display:none}.deck:before{background-size:48px 48px}.slide.active .visual:before{display:none}}
 @media(prefers-reduced-motion:reduce){.cinematic-orbit:after,.orbit-core,.deck:before{animation:none!important}}
+
+/* Layered presentation choreography: title -> explanation -> nested points. */
+.slide{transition:opacity .42s ease,transform .62s cubic-bezier(.16,1,.3,1),visibility .42s;perspective:1200px}
+.slide.active .content.enter>.eyebrow{animation:stageDrop .55s cubic-bezier(.2,.8,.2,1) both}
+.slide.active .content.enter>h1,.slide.active .content.enter>h2{animation:stageTitle .78s cubic-bezier(.16,1,.3,1) .12s both}
+.slide.active .content.enter>.lead{animation:stageText .72s ease-out .34s both}
+.slide.active .content.enter>.cards,.slide.active .content.enter>.list{animation:stagePanel .75s cubic-bezier(.16,1,.3,1) .48s both;transform-origin:top center}
+@keyframes stageDrop{from{opacity:0;transform:translateY(-24px) scale(.88);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes stageTitle{0%{opacity:0;transform:translateY(28px) scale(.94);clip-path:inset(0 0 100% 0)}70%{opacity:1;clip-path:inset(0)}100%{transform:none}}
+@keyframes stageText{from{opacity:0;transform:translateX(-28px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes stagePanel{0%{opacity:0;transform:translateY(38px) rotateX(-12deg) scale(.94);clip-path:inset(0 0 100% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
+.slide.active .cards .card,.slide.active .list li{animation:subSlide .72s cubic-bezier(.16,1,.3,1) both;transform-origin:top center}
+.slide.active .cards .card:nth-child(1),.slide.active .list li:nth-child(1){animation-delay:.68s}
+.slide.active .cards .card:nth-child(2),.slide.active .list li:nth-child(2){animation-delay:.84s}
+.slide.active .cards .card:nth-child(3),.slide.active .list li:nth-child(3){animation-delay:1s}
+.slide.active .cards .card:nth-child(4),.slide.active .list li:nth-child(4){animation-delay:1.16s}
+@keyframes subSlide{0%{opacity:0;transform:translateY(30px) rotateX(-18deg) scale(.9);clip-path:inset(0 0 100% 0)}72%{opacity:1;clip-path:inset(0)}100%{transform:none}}
+.card b{transform-origin:left center}
+.slide.active .card b{animation:wordPop .48s .9s both}
+@keyframes wordPop{from{opacity:0;transform:translateY(8px) scale(.8);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.card.replay,.list li.replay{animation:subSlide .72s cubic-bezier(.16,1,.3,1)!important;outline:2px solid var(--teal);outline-offset:3px}
+.slide.active .visual{animation:visualReveal .9s .25s cubic-bezier(.16,1,.3,1) both}
+.slide.active .visual img{animation:imageDrift 18s ease-in-out .9s infinite alternate}
+@media(prefers-reduced-motion:reduce){.slide.active .content.enter>*,.slide.active .cards .card,.slide.active .list li,.slide.active .card b{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -158,14 +183,65 @@ button:hover,button:focus-visible{background:#116b70;border-color:var(--teal);ou
 <div class="footer"><span>PHARMACOVIGILANCE IN PRACTICE</span><div class="progress"><span id="bar"></span></div><span>SAJEDA · MODIFICATION 1</span></div>
 </main>
 <script>
-(()=>{const slides=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),counter=document.getElementById('counter'),bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next'),pause=document.getElementById('pause');let index=0,paused=false;const sceneIcons=['✚','◉','✚','♡','⌁','▤','⚠','◈','◉','⌘','◌','⌁','▣','✚','◇','⚡','⬡','✧','✚'];const sceneNames=['Patient safety','Hidden shield','Safety principles','Patient care','Signal detection','Global reporting','Local practice','Historical lessons','Librax','Brain–gut axis','Safety profile','Safe use','Real-world evidence','Tirzepatide','Omeprazole','Safety cases','Molecular design','Risk prediction','Safer future'];const orbitCore=document.getElementById('orbitCore'),sceneCaption=document.getElementById('sceneCaption');
-function show(n){index=Math.max(0,Math.min(slides.length-1,n));orbitCore.textContent=sceneIcons[index]||'✚';sceneCaption.textContent=sceneNames[index]||'SAFETY IN MOTION';slides.forEach((s,i)=>{s.classList.toggle('active',i===index);if(i===index){const c=s.querySelector('.content');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter')}});counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1}
-function togglePause(){paused=!paused;deck.classList.toggle('paused',paused);pause.textContent=paused?'▶ Resume motion':'Ⅱ Pause motion';pause.setAttribute('aria-pressed',String(paused))}
-prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));pause.addEventListener('click',togglePause);
-document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)deck.requestFullscreen?.();else document.exitFullscreen?.()});
-document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}if(e.key.toLowerCase()==='p')togglePause()});
-document.querySelectorAll('.card,.list li').forEach(el=>{el.addEventListener('click',()=>{el.classList.toggle('selected');el.animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:320,easing:'ease-out'})});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.classList.toggle('selected')}})});
-let touchX=0;deck.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)show(index+(dx<0?1:-1))},{passive:true});show(0);
+(()=> {
+ const slides=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),
+ counter=document.getElementById('counter'),bar=document.getElementById('bar'),
+ prev=document.getElementById('prev'),next=document.getElementById('next'),
+ pause=document.getElementById('pause'),orbitCore=document.getElementById('orbitCore'),
+ sceneCaption=document.getElementById('sceneCaption');
+ let index=0,paused=false;
+ const sceneIcons=['✚','◉','✚','♡','⌁','▤','⚠','◈','◉','⌘','◌','⌁','▣','✚','◇','⚡','⬡','✧','✚'];
+ const sceneNames=['Patient safety','Hidden shield','Safety principles','Patient care','Signal detection','Global reporting','Local practice','Historical lessons','Librax','Brain–gut axis','Safety profile','Safe use','Real-world evidence','Tirzepatide','Omeprazole','Safety cases','Molecular design','Risk prediction','Safer future'];
+ // Convert each text node into its own revealable layer without changing the wording.
+ document.querySelectorAll('.card').forEach(card=>{
+   [...card.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE && n.textContent.trim()).forEach(n=>{
+     const span=document.createElement('span');span.className='card-copy';span.textContent=n.textContent.trim();card.replaceChild(span,n);
+   });
+   card.setAttribute('role','button');card.setAttribute('aria-expanded','false');
+ });
+ document.querySelectorAll('.list li').forEach(li=>{
+   [...li.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE && n.textContent.trim()).forEach(n=>{
+     const span=document.createElement('span');span.className='point-copy';span.textContent=n.textContent.trim();li.replaceChild(span,n);
+   });
+   li.setAttribute('role','button');li.setAttribute('tabindex','0');li.setAttribute('aria-expanded','false');
+ });
+ function replay(el){
+   el.classList.remove('replay');void el.offsetWidth;el.classList.add('replay');
+   window.setTimeout(()=>el.classList.remove('replay'),850);
+ }
+ function show(n){
+   index=Math.max(0,Math.min(slides.length-1,n));
+   orbitCore.textContent=sceneIcons[index]||'✚';sceneCaption.textContent=sceneNames[index]||'SAFETY IN MOTION';
+   slides.forEach((s,i)=>{
+     s.classList.toggle('active',i===index);
+     if(i===index){const c=s.querySelector('.content');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
+       s.querySelectorAll('.expanded').forEach(el=>{el.classList.remove('expanded');el.setAttribute('aria-expanded','false')});
+     }
+   });
+   counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+   bar.style.width=((index+1)/slides.length*100)+'%';prev.disabled=index===0;next.disabled=index===slides.length-1;
+ }
+ function togglePause(){paused=!paused;deck.classList.toggle('paused',paused);pause.textContent=paused?'▶ Resume motion':'Ⅱ Pause motion';pause.setAttribute('aria-pressed',String(paused))}
+ function activate(el){
+   const was=el.classList.contains('expanded');
+   el.parentElement.querySelectorAll('.expanded').forEach(x=>{x.classList.remove('expanded');x.setAttribute('aria-expanded','false')});
+   if(!was){el.classList.add('expanded');el.setAttribute('aria-expanded','true')}
+   replay(el);
+ }
+ prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));pause.addEventListener('click',togglePause);
+ document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)deck.requestFullscreen?.();else document.exitFullscreen?.()});
+ document.addEventListener('keydown',e=>{
+   if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();show(index+1)}
+   if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}
+   if(e.key.toLowerCase()==='p')togglePause();
+ });
+ document.querySelectorAll('.card,.list li').forEach(el=>{
+   el.addEventListener('click',()=>activate(el));
+   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(el)}});
+ });
+ let touchX=0;deck.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});
+ deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)show(index+(dx<0?1:-1))},{passive:true});
+ show(0);
 })();
 </script>
 </body></html>
